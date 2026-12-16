@@ -164,6 +164,12 @@ $('signup-button').onclick=async()=>{
   if(data.session) await showApp();
 })();
  if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();
+try {
+  render();
+  console.log("LIFE+ : démarrage réussi");
+} catch (error) {
+  alert("Erreur LIFE+ : " + error.message);
+  console.error(error);
+}
 </script>
 </body></html>
