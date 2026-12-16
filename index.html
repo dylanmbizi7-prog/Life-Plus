@@ -173,8 +173,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
   <button class="tab" data-page="docs" onclick="go('docs')"><span aria-hidden="true">▤</span>Docs</button>
 </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-<script defer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 /* =========================================================================
    LIFE+ — prototype V0.3
    Modèle de données : tout est stocké en localStorage, en attendant le
@@ -198,29 +198,15 @@ const SUPABASE_URL = 'https://njsybwnjxznpcelcvlsp.supabase.co';
 // révoque-la : elle ne doit jamais être exposée dans un fichier client.
 const SUPABASE_KEY = 'sb_publishable_OmNqohHLQomjd6YRILmJiQ_qp-bmrGl';
 
-let supabase = null;
+// La balise CDN n'a pas de defer : elle s'exécute avant ce script.
+// Si window.supabase est absent ici, c'est que le CDN n'a pas répondu.
+const supabase = window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
 
-const initSupabase = () => window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const loadSupabase = () => new Promise((resolve, reject) => {
-  if (window.supabase) return resolve(initSupabase());
-
-  // La balise CDN est identifiée par son URL, pas par sa position dans le DOM.
-  const cdn = document.querySelector('script[src*="supabase-js"]');
-
-  if (!cdn) return reject(new Error('Balise Supabase absente de la page.'));
-  if (cdn.dataset.loaded === 'ok') return resolve(initSupabase());
-
-  cdn.addEventListener('load',  () => resolve(initSupabase()),                { once: true });
-  cdn.addEventListener('error', () => reject(new Error('CDN Supabase injoignable.')), { once: true });
-
-  // Filet de sécurité : 30 s au lieu de 10.
-  setTimeout(() => {
-    window.supabase
-      ? resolve(initSupabase())
-      : reject(new Error('Délai dépassé : le CDN Supabase ne répond pas.'));
-  }, 30000);
-});
+if (!supabase) {
+  showError('Compte indisponible : la bibliothèque Supabase ne s’est pas chargée. Tes données locales restent accessibles.');
+}
 
 /* --- Données ---------------------------------------------------------- */
 const KEYS = { tasks: 'lp_tasks', expenses: 'lp_expenses', events: 'lp_events' };
@@ -479,23 +465,19 @@ $('signup-button').onclick = async () => {
 };
 
 /* --- Démarrage -------------------------------------------------------- */
-(async () => {
-  try {
-    supabase = await loadSupabase();
-  } catch (err) {
-    showError('Compte indisponible — ' + err.message + ' Tes données locales restent accessibles.');
-    render();
-    return;
-  }
-
-  const { data, error } = await supabase.auth.getSession();
-  if (error) console.warn('Session illisible :', error.message);
-  if (data?.session) showApp();
-  else render();
-})();
-
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+if (supabase) {
+  supabase.auth.getSession()
+    .then(({ data, error }) => {
+      if (error) console.warn('Session illisible :', error.message);
+      if (data?.session) showApp();
+      else render();
+    })
+    .catch(err => {
+      console.warn('Session illisible :', err.message);
+      render();
+    });
+} else {
+  render();   // les données locales s'affichent même sans Supabase
 }
 </script>
 </body>
