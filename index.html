@@ -86,6 +86,7 @@ const $=id=>document.getElementById(id);
 const SUPABASE_KEY = "sb_publishable_OmNqohHLQomjd6YRILmJiQ_qp-bmrGl";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
  console.log("SUPABASE CHARGÉ");
+ alert("JAVASCRIPT FONCTIONNE");
 let tasks=JSON.parse(localStorage.getItem('lp_tasks')||'[]');
 let expenses=JSON.parse(localStorage.getItem('lp_expenses')||'[]');
 let events=JSON.parse(localStorage.getItem('lp_events')||'[]');
