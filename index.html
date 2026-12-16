@@ -81,13 +81,31 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 </nav>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=id=>document.getElementById(id);
- document.body.insertAdjacentHTML("afterbegin", "<h1 style='background:yellow;color:black;padding:20px'>TEST LIFE+ OK</h1>");
+
+const $ = id => document.getElementById(id);
+
+// TEST VISUEL : vérifier que JavaScript fonctionne
+const testBanner = document.createElement('div');
+testBanner.textContent = 'TEST LIFE+ OK — JavaScript fonctionne';
+testBanner.style.cssText = 'background:yellow;color:black;padding:18px;text-align:center;font-weight:bold;';
+document.body.prepend(testBanner);
+
+// CONNEXION SUPABASE
 const SUPABASE_URL = "https://njsybwnjxznpcelcvlsp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_OmNqohHLQomjd6YRILmJiQ_qp-bmrGl";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
- console.log("SUPABASE CHARGÉ");
- alert("JAVASCRIPT FONCTIONNE");
+
+if (!window.supabase) {
+  testBanner.textContent = "JavaScript fonctionne, mais Supabase ne charge pas.";
+  throw new Error("Supabase CDN non chargé");
+}
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("SUPABASE CHARGÉ");
+
 let tasks=JSON.parse(localStorage.getItem('lp_tasks')||'[]');
 let expenses=JSON.parse(localStorage.getItem('lp_expenses')||'[]');
 let events=JSON.parse(localStorage.getItem('lp_events')||'[]');
