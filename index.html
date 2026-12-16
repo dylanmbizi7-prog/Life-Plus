@@ -200,18 +200,26 @@ const SUPABASE_KEY = 'sb_publishable_OmNqohHLQomjd6YRILmJiQ_qp-bmrGl';
 
 let supabase = null;
 
-const waitForSupabase = () => new Promise(resolve => {
-  if (window.supabase) return resolve(window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY));
-  let tries = 0;
-  const timer = setInterval(() => {
-    if (window.supabase) {
-      clearInterval(timer);
-      resolve(window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY));
-    } else if (++tries > 100) {          // ~10 s puis abandon
-      clearInterval(timer);
-      resolve(null);
-    }
-  }, 100);
+const initSupabase = () => window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const loadSupabase = () => new Promise((resolve, reject) => {
+  if (window.supabase) return resolve(initSupabase());
+
+  // La balise CDN est identifiée par son URL, pas par sa position dans le DOM.
+  const cdn = document.querySelector('script[src*="supabase-js"]');
+
+  if (!cdn) return reject(new Error('Balise Supabase absente de la page.'));
+  if (cdn.dataset.loaded === 'ok') return resolve(initSupabase());
+
+  cdn.addEventListener('load',  () => resolve(initSupabase()),                { once: true });
+  cdn.addEventListener('error', () => reject(new Error('CDN Supabase injoignable.')), { once: true });
+
+  // Filet de sécurité : 30 s au lieu de 10.
+  setTimeout(() => {
+    window.supabase
+      ? resolve(initSupabase())
+      : reject(new Error('Délai dépassé : le CDN Supabase ne répond pas.'));
+  }, 30000);
 });
 
 /* --- Données ---------------------------------------------------------- */
@@ -472,15 +480,18 @@ $('signup-button').onclick = async () => {
 
 /* --- Démarrage -------------------------------------------------------- */
 (async () => {
-  supabase = await waitForSupabase();
-  if (!supabase) {
-    showError('Supabase ne s’est pas chargé : la connexion au compte est indisponible.');
+  try {
+    supabase = await loadSupabase();
+  } catch (err) {
+    showError('Compte indisponible — ' + err.message + ' Tes données locales restent accessibles.');
+    render();
     return;
   }
+
   const { data, error } = await supabase.auth.getSession();
   if (error) console.warn('Session illisible :', error.message);
   if (data?.session) showApp();
-  else render();                       // les données locales s'affichent même déconnecté
+  else render();
 })();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
