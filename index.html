@@ -5,89 +5,712 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#183153">
 <meta name="description" content="LIFE+ — La vie devient plus simple.">
-<link rel="manifest" href="manifest.webmanifest">
 <title>LIFE+ — La vie devient plus simple</title>
 <style>
 :root{--navy:#183153;--blue:#2864a5;--bg:#f4f6fa;--card:#fff;--text:#172334;--muted:#718096;--line:#e6ebf1;--green:#16865b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 24px 24px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:21px;font-weight:900}
-h1{font-size:23px;margin:0}header p{margin:4px 0 0;color:#d5e1ef;font-size:13px}
-main{max-width:680px;margin:auto;padding:17px 15px 95px}.hello{font-size:13px;color:var(--muted)}h2{font-size:23px;margin:5px 0 14px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:21px;font-weight:900}
+h1{font-size:23px;margin:0}
+header p{margin:4px 0 0;color:#d5e1ef;font-size:13px}
+main{max-width:680px;margin:auto;padding:17px 15px 95px}
+.hello{font-size:13px;color:var(--muted)}
+h2{font-size:23px;margin:5px 0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:11px 0;box-shadow:0 3px 12px #1c355008}
-.balance{background:#eaf1fa;border:0}.big{font-size:29px;font-weight:800;margin:8px 0 3px}.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--text);min-height:105px}.tile b{display:block;margin:8px 0 3px}.emoji{font-size:23px}
-button{font:inherit;cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 15px;font-weight:700;width:100%;margin-top:9px}
+.balance{background:#eaf1fa;border:0}
+.big{font-size:29px;font-weight:800;margin:8px 0 3px}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--text);min-height:105px}
+.tile b{display:block;margin:8px 0 3px}
+.emoji{font-size:23px}
+button{font:inherit;cursor:pointer}
+.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 15px;font-weight:700;width:100%;margin-top:9px}
+.primary[disabled]{opacity:.6;cursor:progress}
+.ghost{background:#eef3f9;color:var(--blue);border:0;border-radius:12px;padding:11px 15px;font-weight:700;width:100%;margin-top:9px}
 input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:#fff;font:inherit;margin:5px 0 8px;color:var(--text)}
-label{font-size:13px;font-weight:650}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}
+label{font-size:13px;font-weight:650}
 .tabs{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
-.tab{border:0;background:none;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;flex:1}.tab span{font-size:20px}.tab.active{color:var(--blue);font-weight:800}
-.page{display:none}.page.active{display:block}.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item .grow{flex:1;overflow-wrap:anywhere}.delete{border:0;background:#f1f3f6;border-radius:9px;padding:7px 10px;color:#526174}
-.check{width:19px;height:19px;accent-color:var(--blue)}.done{text-decoration:line-through;color:var(--muted)}
+.tab{border:0;background:none;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;flex:1}
+.tab span{font-size:20px}
+.tab.active{color:var(--blue);font-weight:800}
+.page{display:none}
+.page.active{display:block}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .grow{flex:1;overflow-wrap:anywhere}
+.delete{border:0;background:#f1f3f6;border-radius:9px;padding:7px 10px;color:#526174}
+.check{width:19px;height:19px;accent-color:var(--blue)}
+.done{text-decoration:line-through;color:var(--muted)}
 .notice{background:#fff8e8;border:1px solid #f1dfb8;padding:12px;border-radius:12px;color:#70541c;font-size:13px}
+.empty{color:var(--muted);font-size:14px}
+#error-banner{display:none;background:#fdecec;border:1px solid #f3c2c2;color:#8a2020;padding:12px 14px;font-size:13px;position:sticky;top:0;z-index:9}
+#error-banner button{border:0;background:none;color:#8a2020;font-weight:700;float:right;cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">L+</div><div><h1>LIFE+</h1><p>La vie devient plus simple.</p></div></div></header>
+
+<div id="error-banner" role="alert">
+  <button type="button" onclick="this.parentNode.style.display='none'" aria-label="Fermer">×</button>
+  <span id="error-text"></span>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">L+</div>
+    <div>
+      <h1>LIFE+</h1>
+      <p>La vie devient plus simple.</p>
+    </div>
+  </div>
+</header>
+
 <main>
-<section id="home" class="page active">
- <div class="hello">TON ESPACE PERSONNEL</div><h2>Bonjour 👋</h2>
- <div class="card balance"><div class="muted">Dépenses enregistrées</div><div class="big" id="home-total">0,00 €</div><div class="muted">Total des dépenses que tu as saisies</div><button class="primary" onclick="go('budget')">Gérer mon budget</button></div>
- <div class="grid">
-  <button class="tile" onclick="go('tasks')"><span class="emoji">☑️</span><b>Mes tâches</b><span class="muted" id="task-count">0 tâche</span></button>
-  <button class="tile" onclick="go('agenda')"><span class="emoji">📅</span><b>Mon agenda</b><span class="muted">Rendez-vous</span></button>
-  <button class="tile" onclick="go('budget')"><span class="emoji">💶</span><b>Mon budget</b><span class="muted">Suivre mes dépenses</span></button>
-  <button class="tile" onclick="go('docs')"><span class="emoji">📁</span><b>Documents</b><span class="muted">Espace à venir</span></button>
- </div>
- <div class="card"><b>À faire</b><div id="home-tasks" class="muted" style="margin-top:8px">Aucune tâche en attente.</div></div>
-</section>
-<section id="tasks" class="page">
- <h2>Mes tâches</h2><div class="card"><form id="task-form"><label for="task-input">Ajouter une tâche</label><input id="task-input" maxlength="100" placeholder="Ex. Envoyer un document" required><button class="primary">Ajouter</button></form></div><div class="card" id="task-list"></div>
-</section>
-<section id="budget" class="page">
- <h2>Mon budget</h2><div class="card"><div class="muted">Total des dépenses</div><div class="big" id="budget-total">0,00 €</div></div>
- <div class="card"><form id="expense-form"><label for="expense-name">Dépense</label><input id="expense-name" maxlength="60" placeholder="Ex. Courses" required><label for="expense-amount">Montant (€)</label><input id="expense-amount" type="number" min=".01" step=".01" placeholder="25,00" required><button class="primary">Enregistrer la dépense</button></form></div><div class="card" id="expense-list"></div>
-</section>
-<section id="agenda" class="page">
- <h2>Mon agenda</h2><div class="card"><form id="event-form"><label for="event-name">Rendez-vous</label><input id="event-name" maxlength="80" placeholder="Ex. Entretien d'embauche" required><label for="event-date">Date et heure</label><input id="event-date" type="datetime-local" required><button class="primary">Ajouter au calendrier LIFE+</button></form></div><div class="card" id="event-list"></div>
-</section>
-<section id="docs" class="page">
- <h2>Mes documents</h2><div class="card"><div class="emoji">🔐</div><b>Ton coffre de documents arrive bientôt</b><p class="muted">La prochaine version permettra de classer tes justificatifs, contrats et factures. Aucun document n'est envoyé ni stocké dans cette première version.</p></div>
- <div class="notice">Conseil : n'ajoute pas d'informations confidentielles dans cette version de test.</div>
-</section>
-<footer>LIFE+ · Prototype V0.2 · Données enregistrées sur cet appareil</footer>
+  <section id="auth" class="page active">
+    <h2>Bienvenue sur LIFE+ 👋</h2>
+    <div class="card">
+      <form id="auth-form">
+        <label for="auth-email">Adresse e-mail</label>
+        <input id="auth-email" type="email" autocomplete="email" placeholder="ton@email.com" required>
+        <label for="auth-password">Mot de passe</label>
+        <input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="8 caractères minimum" required>
+        <button class="primary" type="submit" id="login-button">Se connecter</button>
+        <button class="primary" type="button" id="signup-button">Créer mon compte</button>
+      </form>
+      <p id="auth-message" class="muted" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="home" class="page">
+    <div class="hello">TON ESPACE PERSONNEL</div>
+    <h2>Bonjour 👋</h2>
+    <p id="sync-state" class="muted"></p>
+    <div class="card balance">
+      <div class="muted">Dépenses enregistrées</div>
+      <div class="big" id="home-total">0,00 €</div>
+      <div class="muted">Total des dépenses que tu as saisies</div>
+      <button class="primary" onclick="go('budget')">Gérer mon budget</button>
+    </div>
+    <div class="grid">
+      <button class="tile" onclick="go('tasks')"><span class="emoji" aria-hidden="true">☑️</span><b>Mes tâches</b><span class="muted" id="task-count">Aucune tache a faire</span></button>
+      <button class="tile" onclick="go('agenda')"><span class="emoji" aria-hidden="true">📅</span><b>Mon agenda</b><span class="muted">Rendez-vous</span></button>
+      <button class="tile" onclick="go('budget')"><span class="emoji" aria-hidden="true">💶</span><b>Mon budget</b><span class="muted">Suivre mes dépenses</span></button>
+      <button class="tile" onclick="go('docs')"><span class="emoji" aria-hidden="true">📁</span><b>Documents</b><span class="muted">Espace à venir</span></button>
+    </div>
+    <div class="card"><b>À faire</b><div id="home-tasks" class="muted" style="margin-top:8px">Aucune tache en attente.</div></div>
+    <button class="ghost" type="button" id="logout-button" style="display:none">Se deconnecter</button>
+  </section>
+
+  <section id="tasks" class="page">
+    <h2>Mes tâches</h2>
+    <div class="card">
+      <form id="task-form">
+        <label for="task-input">Ajouter une tâche</label>
+        <input id="task-input" maxlength="100" placeholder="Ex. Envoyer un document" required>
+        <button class="primary">Ajouter</button>
+      </form>
+    </div>
+    <div class="card" id="task-list"></div>
+  </section>
+
+  <section id="budget" class="page">
+    <h2>Mon budget</h2>
+    <div class="card">
+      <div class="muted">Total des dépenses</div>
+      <div class="big" id="budget-total">0,00 €</div>
+    </div>
+    <div class="card">
+      <form id="expense-form">
+        <label for="expense-name">Dépense</label>
+        <input id="expense-name" maxlength="60" placeholder="Ex. Courses" required>
+        <label for="expense-amount">Montant (€)</label>
+        <input id="expense-amount" type="text" inputmode="decimal" placeholder="25,00" required>
+        <button class="primary">Enregistrer la dépense</button>
+      </form>
+    </div>
+    <div class="card" id="expense-list"></div>
+  </section>
+
+  <section id="agenda" class="page">
+    <h2>Mon agenda</h2>
+    <div class="card">
+      <form id="event-form">
+        <label for="event-name">Rendez-vous</label>
+        <input id="event-name" maxlength="80" placeholder="Ex. Entretien d'embauche" required>
+        <label for="event-date">Date et heure</label>
+        <input id="event-date" type="datetime-local" required>
+        <button class="primary">Ajouter au calendrier LIFE+</button>
+      </form>
+    </div>
+    <div class="card" id="event-list"></div>
+  </section>
+
+  <section id="docs" class="page">
+    <h2>Mes documents</h2>
+    <div class="card">
+      <div class="emoji" aria-hidden="true">🔐</div>
+      <b>Ton coffre de documents arrive bientôt</b>
+      <p class="muted">La prochaine version permettra de classer tes justificatifs, contrats et factures. Aucun document n'est envoyé ni stocké dans cette première version.</p>
+    </div>
+    <div class="notice">Conseil : n'ajoute pas d'informations confidentielles dans cette version de test.</div>
+  </section>
+
+  <footer>LIFE+ · Prototype V0.6 · Données synchronisées avec ton compte</footer>
 </main>
-<nav class="tabs">
- <button class="tab active" data-page="home" onclick="go('home')"><span>⌂</span>Accueil</button>
- <button class="tab" data-page="tasks" onclick="go('tasks')"><span>☑</span>Tâches</button>
- <button class="tab" data-page="budget" onclick="go('budget')"><span>€</span>Budget</button>
- <button class="tab" data-page="agenda" onclick="go('agenda')"><span>▦</span>Agenda</button>
- <button class="tab" data-page="docs" onclick="go('docs')"><span>▤</span>Docs</button>
+
+<nav class="tabs" style="display:none">
+  <button class="tab active" data-page="home" onclick="go('home')"><span aria-hidden="true">⌂</span>Accueil</button>
+  <button class="tab" data-page="tasks" onclick="go('tasks')"><span aria-hidden="true">☑</span>Tâches</button>
+  <button class="tab" data-page="budget" onclick="go('budget')"><span aria-hidden="true">€</span>Budget</button>
+  <button class="tab" data-page="agenda" onclick="go('agenda')"><span aria-hidden="true">▦</span>Agenda</button>
+  <button class="tab" data-page="docs" onclick="go('docs')"><span aria-hidden="true">▤</span>Docs</button>
 </nav>
+
 <script>
-const $=id=>document.getElementById(id);
-let tasks=JSON.parse(localStorage.getItem('lp_tasks')||'[]');
-let expenses=JSON.parse(localStorage.getItem('lp_expenses')||'[]');
-let events=JSON.parse(localStorage.getItem('lp_events')||'[]');
-const save=()=>{localStorage.setItem('lp_tasks',JSON.stringify(tasks));localStorage.setItem('lp_expenses',JSON.stringify(expenses));localStorage.setItem('lp_events',JSON.stringify(events));};
-const euro=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));window.scrollTo(0,0)}
-function render(){
- const total=expenses.reduce((s,e)=>s+e.amount,0);$('home-total').textContent=euro(total);$('budget-total').textContent=euro(total);
- $('task-count').textContent=tasks.filter(t=>!t.done).length+' tâche(s) à faire';
- $('home-tasks').textContent=tasks.filter(t=>!t.done).map(t=>t.name).join(' · ')||'Aucune tâche en attente.';
- $('task-list').replaceChildren();if(!tasks.length)$('task-list').textContent='Aucune tâche pour le moment.';
- tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='item';const cb=document.createElement('input');cb.type='checkbox';cb.className='check';cb.checked=t.done;cb.onchange=()=>{t.done=cb.checked;save();render()};const name=document.createElement('span');name.className='grow'+(t.done?' done':'');name.textContent=t.name;const del=document.createElement('button');del.className='delete';del.textContent='Supprimer';del.onclick=()=>{tasks.splice(i,1);save();render()};row.append(cb,name,del);$('task-list').append(row)});
- $('expense-list').replaceChildren();if(!expenses.length)$('expense-list').textContent='Aucune dépense enregistrée.';
- expenses.forEach((e,i)=>{const row=document.createElement('div');row.className='item';const name=document.createElement('span');name.className='grow';name.textContent=e.name;const amount=document.createElement('b');amount.textContent=euro(e.amount);const del=document.createElement('button');del.className='delete';del.textContent='×';del.setAttribute('aria-label','Supprimer');del.onclick=()=>{expenses.splice(i,1);save();render()};row.append(name,amount,del);$('expense-list').append(row)});
- $('event-list').replaceChildren();if(!events.length)$('event-list').textContent='Aucun rendez-vous enregistré.';
- events.sort((a,b)=>a.date.localeCompare(b.date)).forEach((e,i)=>{const row=document.createElement('div');row.className='item';const details=document.createElement('div');details.className='grow';const name=document.createElement('b');name.textContent=e.name;const date=document.createElement('div');date.className='muted';date.textContent=new Date(e.date).toLocaleString('fr-FR');details.append(name,date);const del=document.createElement('button');del.className='delete';del.textContent='×';del.onclick=()=>{events.splice(i,1);save();render()};row.append(details,del);$('event-list').append(row)});
-}
-$('task-form').onsubmit=e=>{e.preventDefault();tasks.push({name:$('task-input').value.trim(),done:false});$('task-input').value='';save();render()};
-$('expense-form').onsubmit=e=>{e.preventDefault();expenses.push({name:$('expense-name').value.trim(),amount:Number($('expense-amount').value)});$('expense-name').value='';$('expense-amount').value='';save();render()};
-$('event-form').onsubmit=e=>{e.preventDefault();events.push({name:$('event-name').value.trim(),date:$('event-date').value});$('event-name').value='';$('event-date').value='';save();render()};
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();
+window.onerror = function (message, source, line) {
+  var b = document.getElementById('error-banner');
+  var t = document.getElementById('error-text');
+  if (b && t) {
+    t.textContent = 'Erreur (ligne ' + line + ') : ' + message;
+    b.style.display = 'block';
+  }
+  return false;
+};
 </script>
-</body></html>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* =====================================================================
+   LIFE+ — prototype V0.5
+   Donnees synchronisees avec Supabase quand un compte est connecte.
+   Le stockage local reste actif hors connexion et sert de secours.
+   ===================================================================== */
+
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function showError(message) {
+    var b = $('error-banner');
+    var t = $('error-text');
+    if (!b || !t) return;
+    t.textContent = message;
+    b.style.display = 'block';
+  }
+
+  function advice(message) {
+    var el = $('auth-message');
+    if (el) el.textContent = message;
+  }
+
+  function setSyncState(message) {
+    var el = $('sync-state');
+    if (el) el.textContent = message;
+  }
+
+  /* --- Supabase ----------------------------------------------------- */
+  var SUPABASE_URL = 'https://njsybwnjxznpcelcvlsp.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_OmNqohHLQomjd6YRILmJiQ_qp-bmrGl';
+
+  var supabase = null;
+  try {
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    } else {
+      showError('Compte indisponible : la bibliotheque Supabase ne s est pas chargee. Tes donnees locales restent accessibles.');
+    }
+  } catch (err) {
+    showError('Compte indisponible : ' + err.message);
+  }
+
+  var currentUser = null;
+
+  /* --- Stockage local ----------------------------------------------- */
+  var KEYS = { tasks: 'lp_tasks', expenses: 'lp_expenses', events: 'lp_events' };
+
+  function load(key) {
+    try {
+      var raw = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  var tasks = load(KEYS.tasks);
+  var expenses = load(KEYS.expenses);
+  var events = load(KEYS.events);
+
+  function save() {
+    try {
+      localStorage.setItem(KEYS.tasks, JSON.stringify(tasks));
+      localStorage.setItem(KEYS.expenses, JSON.stringify(expenses));
+      localStorage.setItem(KEYS.events, JSON.stringify(events));
+    } catch (e) {
+      showError('Impossible d enregistrer : le stockage de l appareil est plein ou bloque.');
+    }
+  }
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* --- Formatage ---------------------------------------------------- */
+  function euro(n) {
+    return Number(n || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+  }
+
+  function parseAmount(value) {
+    var n = Number(String(value).replace(',', '.').replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) && n > 0 ? n : null;
+  }
+
+  function formatDate(iso) {
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? '' : d.toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  function sortByDate(list) {
+    return list.slice().sort(function (a, b) {
+      return String(a.date).localeCompare(String(b.date));
+    });
+  }
+
+  /* --- Navigation --------------------------------------------------- */
+  function go(id) {
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) {
+      pages[i].classList.toggle('active', pages[i].id === id);
+    }
+    var tabs = document.querySelectorAll('.tab');
+    for (var j = 0; j < tabs.length; j++) {
+      tabs[j].classList.toggle('active', tabs[j].getAttribute('data-page') === id);
+    }
+    window.scrollTo(0, 0);
+  }
+  window.go = go;
+
+  /* --- Fabriques de lignes ------------------------------------------ */
+  function el(tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function row() {
+    var r = el('div', 'item');
+    for (var i = 0; i < arguments.length; i++) r.append(arguments[i]);
+    return r;
+  }
+
+  function deleteButton(label, onDelete) {
+    var b = el('button', 'delete', label);
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Supprimer');
+    b.onclick = onDelete;
+    return b;
+  }
+
+  function emptyState(text) {
+    return el('p', 'empty', text);
+  }
+
+  /* --- Rendu -------------------------------------------------------- */
+  function render() {
+    var total = 0;
+    for (var i = 0; i < expenses.length; i++) total += Number(expenses[i].amount || 0);
+    total = Math.round(total * 100) / 100;
+
+    var homeTotal = $('home-total');
+    var budgetTotal = $('budget-total');
+    if (homeTotal) homeTotal.textContent = euro(total);
+    if (budgetTotal) budgetTotal.textContent = euro(total);
+
+    var pending = tasks.filter(function (t) { return !t.done; });
+    var countLabel = pending.length === 0
+      ? 'Aucune tache a faire'
+      : pending.length + (pending.length > 1 ? ' taches a faire' : ' tache a faire');
+    var taskCount = $('task-count');
+    if (taskCount) taskCount.textContent = countLabel;
+
+    var homeTasks = $('home-tasks');
+    if (homeTasks) {
+      homeTasks.textContent = pending.map(function (t) { return t.name; }).join(' - ') || 'Aucune tache en attente.';
+    }
+
+    var taskList = $('task-list');
+    if (taskList) {
+      taskList.replaceChildren();
+      if (!tasks.length) taskList.append(emptyState('Aucune tache pour le moment.'));
+      tasks.forEach(function (t) {
+        var cb = el('input', 'check');
+        cb.type = 'checkbox';
+        cb.checked = !!t.done;
+        cb.onchange = function () {
+          t.done = cb.checked;
+          save();
+          render();
+          cloud('tasks').update({ done: t.done }).eq('id', t.id);
+        };
+        var name = el('span', 'grow' + (t.done ? ' done' : ''), t.name);
+        taskList.append(row(cb, name, deleteButton('Supprimer', function () {
+          tasks = tasks.filter(function (x) { return x.id !== t.id; });
+          save();
+          render();
+          cloud('tasks').delete().eq('id', t.id);
+        })));
+      });
+    }
+
+    var expenseList = $('expense-list');
+    if (expenseList) {
+      expenseList.replaceChildren();
+      if (!expenses.length) expenseList.append(emptyState('Aucune depense enregistree.'));
+      expenses.forEach(function (e) {
+        expenseList.append(row(
+          el('span', 'grow', e.name),
+          el('b', null, euro(e.amount)),
+          deleteButton('x', function () {
+            expenses = expenses.filter(function (x) { return x.id !== e.id; });
+            save();
+            render();
+            cloud('expenses').delete().eq('id', e.id);
+          })
+        ));
+      });
+    }
+
+    var eventList = $('event-list');
+    if (eventList) {
+      eventList.replaceChildren();
+      if (!events.length) eventList.append(emptyState('Aucun rendez-vous enregistre.'));
+      sortByDate(events).forEach(function (e) {
+        var details = el('div', 'grow');
+        details.append(el('b', null, e.name), el('div', 'muted', formatDate(e.date)));
+        eventList.append(row(details, deleteButton('x', function () {
+          events = events.filter(function (x) { return x.id !== e.id; });
+          save();
+          render();
+          cloud('events').delete().eq('id', e.id);
+        })));
+      });
+    }
+  }
+
+  /* --- Couche Supabase ---------------------------------------------- */
+  var inert = {
+    select: function () { return inert; },
+    order: function () { return inert; },
+    insert: function () { return inert; },
+    update: function () { return inert; },
+    delete: function () { return inert; },
+    eq: function () { return inert; },
+    single: function () { return Promise.resolve({ data: null, error: null }); },
+    then: function (cb) { return Promise.resolve({ data: [], error: null }).then(cb); }
+  };
+
+  function cloud(table) {
+    if (!supabase || !currentUser) return inert;
+    return supabase.from(table);
+  }
+
+  function reportCloudError(res) {
+    if (res && res.error) showError('Synchronisation impossible : ' + res.error.message);
+    return res;
+  }
+
+  function loadFromCloud() {
+    if (!supabase || !currentUser) return Promise.resolve();
+
+    setSyncState('Synchronisation...');
+
+    return Promise.all([
+      supabase.from('tasks').select('id,name,done,created_at').order('created_at', { ascending: true }),
+      supabase.from('expenses').select('id,name,amount,created_at').order('created_at', { ascending: true }),
+      supabase.from('events').select('id,name,date').order('date', { ascending: true })
+    ]).then(function (results) {
+      results.forEach(reportCloudError);
+      if (results[0].data) tasks = results[0].data;
+      if (results[1].data) expenses = results[1].data;
+      if (results[2].data) events = results[2].data;
+      save();
+      render();
+      setSyncState('Synchronise avec ton compte.');
+    }).catch(function (err) {
+      showError('Synchronisation impossible : ' + err.message);
+      setSyncState('Mode local : tes donnees restent sur cet appareil.');
+    });
+  }
+
+  function pushLocalToCloud() {
+    if (!supabase || !currentUser) return Promise.resolve();
+
+    var owner = currentUser.id;
+
+    // On relit d abord ce que le compte contient deja, pour ne pas le dupliquer.
+    // Chaque connexion renvoyait tout le local : c est ce qui creait les doublons.
+    return Promise.all([
+      supabase.from('tasks').select('name'),
+      supabase.from('expenses').select('name,amount'),
+      supabase.from('events').select('name,date')
+    ]).then(function (results) {
+      var knownTasks = {}, knownExpenses = {}, knownEvents = {};
+
+      if (results[0].data) {
+        results[0].data.forEach(function (r) { knownTasks[r.name] = true; });
+      }
+      if (results[1].data) {
+        results[1].data.forEach(function (r) { knownExpenses[r.name + '|' + r.amount] = true; });
+      }
+      if (results[2].data) {
+        results[2].data.forEach(function (r) { knownEvents[r.name + '|' + r.date] = true; });
+      }
+
+      // On n envoie que ce qui n est pas deja dans le compte.
+      var newTasks = tasks.filter(function (t) { return !knownTasks[t.name]; })
+        .map(function (t) { return { user_id: owner, name: t.name, done: !!t.done }; });
+
+      var newExpenses = expenses.filter(function (e) {
+        return !knownExpenses[e.name + '|' + e.amount];
+      }).map(function (e) {
+        return { user_id: owner, name: e.name, amount: Number(e.amount) };
+      });
+
+      var newEvents = events.filter(function (e) {
+        return !knownEvents[e.name + '|' + e.date];
+      }).map(function (e) {
+        return { user_id: owner, name: e.name, date: e.date };
+      });
+
+      return Promise.all([
+        newTasks.length ? supabase.from('tasks').insert(newTasks) : null,
+        newExpenses.length ? supabase.from('expenses').insert(newExpenses) : null,
+        newEvents.length ? supabase.from('events').insert(newEvents) : null
+      ]).then(function (res) {
+        res.forEach(reportCloudError);
+      });
+    }).catch(function (err) {
+      showError('Envoi des donnees locales impossible : ' + err.message);
+    });
+  }
+
+  /* --- Formulaires -------------------------------------------------- */
+  function bindForm(formId, handler) {
+    var form = $(formId);
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      handler();
+    });
+  }
+
+  function addLocalThenCloud(list, table, localRow, cloudRow) {
+    list.push(localRow);
+    save();
+    render();
+    if (!supabase || !currentUser) return;
+
+    supabase.from(table).insert(cloudRow).select().single().then(function (res) {
+      reportCloudError(res);
+      if (res.error || !res.data) return;
+      var i = -1;
+      for (var j = 0; j < list.length; j++) {
+        if (list[j].id === localRow.id) { i = j; break; }
+      }
+      if (i > -1) {
+        list[i] = {
+          id: res.data.id,
+          name: localRow.name,
+          amount: localRow.amount,
+          done: localRow.done,
+          date: localRow.date
+        };
+        save();
+        render();
+      }
+    }).catch(function (err) {
+      showError('Envoi impossible : ' + err.message);
+    });
+  }
+
+  bindForm('task-form', function () {
+    var input = $('task-input');
+    var name = input.value.trim();
+    if (!name) return;
+    addLocalThenCloud(
+      tasks, 'tasks',
+      { id: uid(), name: name, done: false },
+      { user_id: currentUser ? currentUser.id : null, name: name, done: false }
+    );
+    input.value = '';
+  });
+
+  bindForm('expense-form', function () {
+    var nameInput = $('expense-name');
+    var amountInput = $('expense-amount');
+    var name = nameInput.value.trim();
+    var amount = parseAmount(amountInput.value);
+    if (!name) return;
+    if (amount === null) {
+      showError('Montant invalide : saisis un nombre superieur a 0 (ex. 25,50).');
+      return;
+    }
+    addLocalThenCloud(
+      expenses, 'expenses',
+      { id: uid(), name: name, amount: amount },
+      { user_id: currentUser ? currentUser.id : null, name: name, amount: amount }
+    );
+    nameInput.value = '';
+    amountInput.value = '';
+  });
+
+  bindForm('event-form', function () {
+    var nameInput = $('event-name');
+    var dateInput = $('event-date');
+    var name = nameInput.value.trim();
+    var date = dateInput.value;
+    if (!name || !date) return;
+    var iso = new Date(date).toISOString();
+    addLocalThenCloud(
+      events, 'events',
+      { id: uid(), name: name, date: iso },
+      { user_id: currentUser ? currentUser.id : null, name: name, date: iso }
+    );
+    nameInput.value = '';
+    dateInput.value = '';
+  });
+
+  /* --- Authentification --------------------------------------------- */
+  var AUTH_ERRORS = {
+    'Invalid login credentials': 'E-mail ou mot de passe incorrect.',
+    'Email not confirmed': 'Confirme d abord ton adresse e-mail.',
+    'User already registered': 'Un compte existe deja avec cette adresse.',
+    'Password should be at least 6 characters': 'Le mot de passe doit contenir au moins 6 caracteres.'
+  };
+
+  function frAuthError(err) {
+    if (!err) return 'Une erreur est survenue.';
+    return AUTH_ERRORS[err.message] || err.message;
+  }
+
+  function setAuthBusy(busy) {
+    var login = $('login-button');
+    var signup = $('signup-button');
+    if (login) login.disabled = busy;
+    if (signup) signup.disabled = busy;
+  }
+
+  function showApp() {
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+    var home = $('home');
+    if (home) home.classList.add('active');
+    var tabs = document.querySelector('.tabs');
+    if (tabs) tabs.style.display = 'flex';
+    var logout = $('logout-button');
+    if (logout) logout.style.display = currentUser ? 'block' : 'none';
+    render();
+  }
+
+  bindForm('auth-form', function () {
+    if (!supabase) {
+      advice('Service indisponible, reessaie plus tard.');
+      return;
+    }
+    var email = $('auth-email').value.trim();
+    var password = $('auth-password').value;
+
+    setAuthBusy(true);
+    advice('Connexion en cours...');
+
+    supabase.auth.signInWithPassword({ email: email, password: password })
+      .then(function (res) {
+        if (res.error) {
+          setAuthBusy(false);
+          advice(frAuthError(res.error));
+          return;
+        }
+        currentUser = res.data && res.data.user ? res.data.user : null;
+        advice('');
+        $('auth-password').value = '';
+        return pushLocalToCloud().then(loadFromCloud).then(function () {
+          setAuthBusy(false);
+          showApp();
+        });
+      })
+      .catch(function (err) {
+        setAuthBusy(false);
+        advice(frAuthError(err));
+      });
+  });
+
+  var signupButton = $('signup-button');
+  if (signupButton) {
+    signupButton.addEventListener('click', function () {
+      if (!supabase) {
+        advice('Service indisponible, reessaie plus tard.');
+        return;
+      }
+      var email = $('auth-email').value.trim();
+      var password = $('auth-password').value;
+
+      if (!email || password.length < 8) {
+        advice('Renseigne un e-mail et un mot de passe d au moins 8 caracteres.');
+        return;
+      }
+
+      setAuthBusy(true);
+      advice('Creation du compte...');
+
+      supabase.auth.signUp({ email: email, password: password })
+        .then(function (res) {
+          setAuthBusy(false);
+          advice(res.error
+            ? frAuthError(res.error)
+            : 'Compte cree ! Verifie tes e-mails pour confirmer ton inscription.');
+        })
+        .catch(function (err) {
+          setAuthBusy(false);
+          advice(frAuthError(err));
+        });
+    });
+  }
+
+  var logoutButton = $('logout-button');
+  if (logoutButton) {
+    logoutButton.addEventListener('click', function () {
+      if (!supabase) return;
+      supabase.auth.signOut().then(function () {
+        currentUser = null;
+        location.reload();
+      });
+    });
+  }
+
+  /* --- Demarrage ---------------------------------------------------- */
+  if (supabase) {
+    supabase.auth.getSession()
+      .then(function (res) {
+        if (res.error) console.warn('Session illisible :', res.error.message);
+        var session = res.data ? res.data.session : null;
+        if (!session) { render(); return; }
+        currentUser = session.user;
+        return loadFromCloud().then(showApp);
+      })
+      .catch(function (err) {
+        console.warn('Session illisible :', err.message);
+        render();
+      });
+  } else {
+    render();
+  }
+})();
+</script>
+</body>
+</html>
