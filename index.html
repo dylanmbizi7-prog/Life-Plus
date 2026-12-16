@@ -115,27 +115,21 @@ async function showApp(){
   $('home').classList.add('active');
   document.querySelector('.tabs').style.display='flex';
 }
-
 $('auth-form').onsubmit=async e=>{
   e.preventDefault();
   $('auth-message').textContent='Connexion en cours...';
-
   const {error}=await supabase.auth.signInWithPassword({
     email:$('auth-email').value.trim(),
     password:$('auth-password').value
   });
-
   if(error){
     $('auth-message').textContent=error.message;
     return;
   }
-
   await showApp();
 };
-
 $('signup-button').onclick=async()=>{
   $('auth-message').textContent='Création du compte...';
-
   const {error}=await supabase.auth.signUp({
     email:$('auth-email').value.trim(),
     password:$('auth-password').value
