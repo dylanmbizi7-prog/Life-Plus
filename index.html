@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#183153">
 <meta name="description" content="LIFE+ — La vie devient plus simple.">
-<link rel="manifest" href="manifest.webmanifest">
 <title>LIFE+ — La vie devient plus simple</title>
 <style>
 :root{--navy:#183153;--blue:#2864a5;--bg:#f4f6fa;--card:#fff;--text:#172334;--muted:#718096;--line:#e6ebf1;--green:#16865b}
@@ -69,7 +68,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 </header>
 
 <main>
-  <!-- CONNEXION -->
   <section id="auth" class="page active">
     <h2>Bienvenue sur LIFE+ 👋</h2>
     <div class="card">
@@ -85,7 +83,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
     </div>
   </section>
 
-  <!-- ACCUEIL -->
   <section id="home" class="page">
     <div class="hello">TON ESPACE PERSONNEL</div>
     <h2>Bonjour 👋</h2>
@@ -104,7 +101,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
     <div class="card"><b>À faire</b><div id="home-tasks" class="muted" style="margin-top:8px">Aucune tâche en attente.</div></div>
   </section>
 
-  <!-- TÂCHES -->
   <section id="tasks" class="page">
     <h2>Mes tâches</h2>
     <div class="card">
@@ -117,7 +113,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
     <div class="card" id="task-list"></div>
   </section>
 
-  <!-- BUDGET -->
   <section id="budget" class="page">
     <h2>Mon budget</h2>
     <div class="card">
@@ -136,7 +131,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
     <div class="card" id="expense-list"></div>
   </section>
 
-  <!-- AGENDA -->
   <section id="agenda" class="page">
     <h2>Mon agenda</h2>
     <div class="card">
@@ -151,7 +145,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
     <div class="card" id="event-list"></div>
   </section>
 
-  <!-- DOCUMENTS -->
   <section id="docs" class="page">
     <h2>Mes documents</h2>
     <div class="card">
@@ -162,7 +155,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
     <div class="notice">Conseil : n'ajoute pas d'informations confidentielles dans cette version de test.</div>
   </section>
 
-  <footer>LIFE+ · Prototype V0.3 · Données enregistrées sur cet appareil</footer>
+  <footer>LIFE+ · Prototype V0.4 · Données enregistrées sur cet appareil</footer>
 </main>
 
 <nav class="tabs" style="display:none">
@@ -173,312 +166,398 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
   <button class="tab" data-page="docs" onclick="go('docs')"><span aria-hidden="true">▤</span>Docs</button>
 </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- 1. Chasseur d'erreurs : installe le premier, sans defer, pour tout attraper. -->
 <script>
-/* =========================================================================
-   LIFE+ — prototype V0.3
-   Modèle de données : tout est stocké en localStorage, en attendant le
-   branchement des tables Supabase. Clés : lp_tasks, lp_expenses, lp_events.
-   ========================================================================= */
-
-const $ = id => document.getElementById(id);
-
-/* --- Messages d'erreur ------------------------------------------------ */
-const showError = message => {
-  $('error-text').textContent = message;
-  $('error-banner').style.display = 'block';
-};
-window.addEventListener('error', e => showError('Erreur LIFE+ : ' + e.message));
-window.addEventListener('unhandledrejection', e =>
-  showError('Erreur LIFE+ : ' + (e.reason?.message || e.reason || 'inconnue')));
-
-/* --- Supabase --------------------------------------------------------- */
-const SUPABASE_URL = 'https://njsybwnjxznpcelcvlsp.supabase.co';
-// Clé publique (publishable). //Si une clé service_role a déjà été publiée ici,
-// révoque-la : elle ne doit jamais être exposée dans un fichier client.
-const SUPABASE_KEY = 'sb_publishable_OmNqohHLQomjd6YRILmJiQ_qp-bmrGl';
-
-// La balise CDN n'a pas de defer : elle s'exécute avant ce script.
-// Si window.supabase est absent ici, c'est que le CDN n'a pas répondu.
-const supabase = window.supabase
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-  : null;
-
-if (!supabase) {
-  showError('Compte indisponible : la bibliothèque Supabase ne s’est pas chargée. Tes données locales restent accessibles.');
-}
-
-/* --- Données ---------------------------------------------------------- */
-const KEYS = { tasks: 'lp_tasks', expenses: 'lp_expenses', events: 'lp_events' };
-
-const load = key => {
-  try {
-    const raw = JSON.parse(localStorage.getItem(key) || '[]');
-    return Array.isArray(raw) ? raw : [];
-  } catch { return []; }
-};
-
-let tasks    = load(KEYS.tasks);
-let expenses = load(KEYS.expenses);
-let events   = load(KEYS.events);
-
-const save = () => {
-  try {
-    localStorage.setItem(KEYS.tasks, JSON.stringify(tasks));
-    localStorage.setItem(KEYS.expenses, JSON.stringify(expenses));
-    localStorage.setItem(KEYS.events, JSON.stringify(events));
-  } catch {
-    showError("Impossible d'enregistrer : le stockage de l'appareil est plein ou bloqué.");
+window.onerror = function (message, source, line) {
+  var b = document.getElementById('error-banner');
+  var t = document.getElementById('error-text');
+  if (b && t) {
+    t.textContent = 'Erreur (ligne ' + line + ') : ' + message;
+    b.style.display = 'block';
   }
+  return false;
 };
+</script>
 
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+<!-- 2. Supabase : sans defer, il se charge et s'exécute avant le script suivant. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-/* --- Formatage -------------------------------------------------------- */
-const euro = n => Number(n || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+<!-- 3. Application LIFE+ -->
+<script>
+/* =====================================================================
+   LIFE+ — prototype V0.4
+   Données locales (localStorage) + authentification Supabase.
+   Trois règles tenues dans tout ce fichier :
+     - textContent partout, jamais innerHTML : pas d'injection possible
+     - suppression par identifiant, jamais par position dans la liste
+     - chaque bloc est indépendant : une panne n'entraîne pas les autres
+   ===================================================================== */
 
-const parseAmount = value => {
-  const n = Number(String(value).replace(',', '.').replace(/[^0-9.\-]/g, ''));
-  return Number.isFinite(n) && n > 0 ? n : null;
-};
+(function () {
+  'use strict';
 
-const formatDate = iso => {
-  const d = new Date(iso);
-  return isNaN(d) ? '' : d.toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
-};
+  var $ = function (id) { return document.getElementById(id); };
 
-/* --- Navigation ------------------------------------------------------- */
-function go(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === id));
-  window.scrollTo(0, 0);
-}
+  /* --- Erreurs ------------------------------------------------------ */
+  function showError(message) {
+    var b = $('error-banner');
+    var t = $('error-text');
+    if (!b || !t) return;
+    t.textContent = message;
+    b.style.display = 'block';
+  }
 
-/* --- Fabrique de lignes ----------------------------------------------- */
-const row = (...children) => {
-  const el = document.createElement('div');
-  el.className = 'item';
-  el.append(...children);
-  return el;
-};
+  function advice(message) {
+    var el = $('auth-message');
+    if (el) el.textContent = message;
+  }
 
-const span = (className, text) => {
-  const el = document.createElement('span');
-  el.className = className;
-  el.textContent = text;            // textContent : aucune injection HTML possible
-  return el;
-};
+  /* --- Supabase ----------------------------------------------------- */
+  var SUPABASE_URL = 'https://njsybwnjxznpcelcvlsp.supabase.co';
+  // Cle publique publishable, visible par tous : c'est normal.
+  // Une cle service_role ne doit jamais se trouver dans un fichier client.
+  var SUPABASE_KEY = 'sb_publishable_OmNqohHLQomjd6YRILmJiQ_qp-bmrGl';
 
-const deleteButton = (label, onDelete) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'delete';
-  b.textContent = label;
-  b.setAttribute('aria-label', 'Supprimer');
-  b.onclick = onDelete;
-  return b;
-};
+  var supabase = null;
+  try {
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    } else {
+      showError('Compte indisponible : la bibliotheque Supabase ne s\'est pas chargee. Tes donnees locales restent accessibles.');
+    }
+  } catch (err) {
+    showError('Compte indisponible : ' + err.message);
+  }
 
-const emptyState = text => {
-  const p = document.createElement('p');
-  p.className = 'empty';
-  p.textContent = text;
-  return p;
-};
+  /* --- Donnees locales ---------------------------------------------- */
+  var KEYS = { tasks: 'lp_tasks', expenses: 'lp_expenses', events: 'lp_events' };
 
-/* --- Rendu ------------------------------------------------------------ */
-function render() {
-  const total = Math.round(expenses.reduce((s, e) => s + Number(e.amount || 0), 0) * 100) / 100;
-  $('home-total').textContent   = euro(total);
-  $('budget-total').textContent = euro(total);
+  function load(key) {
+    try {
+      var raw = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
 
-  const pending = tasks.filter(t => !t.done);
-  $('task-count').textContent = pending.length === 0
-    ? 'Aucune tâche à faire'
-    : pending.length + (pending.length > 1 ? ' tâches à faire' : ' tâche à faire');
-  $('home-tasks').textContent = pending.map(t => t.name).join(' · ') || 'Aucune tâche en attente.';
+  var tasks = load(KEYS.tasks);
+  var expenses = load(KEYS.expenses);
+  var events = load(KEYS.events);
 
-  /* Tâches */
-  const taskList = $('task-list');
-  taskList.replaceChildren();
-  if (!tasks.length) taskList.append(emptyState('Aucune tâche pour le moment.'));
+  function save() {
+    try {
+      localStorage.setItem(KEYS.tasks, JSON.stringify(tasks));
+      localStorage.setItem(KEYS.expenses, JSON.stringify(expenses));
+      localStorage.setItem(KEYS.events, JSON.stringify(events));
+    } catch (e) {
+      showError('Impossible d\'enregistrer : le stockage de l\'appareil est plein ou bloque.');
+    }
+  }
 
-  tasks.forEach(t => {
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.className = 'check';
-    cb.checked = !!t.done;
-    cb.onchange = () => { t.done = cb.checked; save(); render(); };
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
 
-    const name = span('grow' + (t.done ? ' done' : ''), t.name);
+  /* --- Formatage ---------------------------------------------------- */
+  function euro(n) {
+    return Number(n || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+  }
 
-    taskList.append(row(cb, name, deleteButton('Supprimer', () => {
-      tasks = tasks.filter(x => x.id !== t.id);   // suppression par id, pas par index
-      save();
-      render();
-    })));
+  function parseAmount(value) {
+    var n = Number(String(value).replace(',', '.').replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) && n > 0 ? n : null;
+  }
+
+  function formatDate(iso) {
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? '' : d.toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  /* --- Navigation --------------------------------------------------- */
+  function go(id) {
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) {
+      pages[i].classList.toggle('active', pages[i].id === id);
+    }
+    var tabs = document.querySelectorAll('.tab');
+    for (var j = 0; j < tabs.length; j++) {
+      tabs[j].classList.toggle('active', tabs[j].getAttribute('data-page') === id);
+    }
+    window.scrollTo(0, 0);
+  }
+  window.go = go;   // utilise par les attributs onclick du HTML
+
+  /* --- Fabriques de lignes ------------------------------------------ */
+  function el(tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function row() {
+    var r = el('div', 'item');
+    for (var i = 0; i < arguments.length; i++) r.append(arguments[i]);
+    return r;
+  }
+
+  function deleteButton(label, onDelete) {
+    var b = el('button', 'delete', label);
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Supprimer');
+    b.onclick = onDelete;
+    return b;
+  }
+
+  function emptyState(text) {
+    return el('p', 'empty', text);
+  }
+
+  /* --- Rendu -------------------------------------------------------- */
+  function render() {
+    var total = 0;
+    for (var i = 0; i < expenses.length; i++) total += Number(expenses[i].amount || 0);
+    total = Math.round(total * 100) / 100;
+
+    var homeTotal = $('home-total');
+    var budgetTotal = $('budget-total');
+    if (homeTotal) homeTotal.textContent = euro(total);
+    if (budgetTotal) budgetTotal.textContent = euro(total);
+
+    var pending = tasks.filter(function (t) { return !t.done; });
+    var countLabel = pending.length === 0
+      ? 'Aucune tache a faire'
+      : pending.length + (pending.length > 1 ? ' taches a faire' : ' tache a faire');
+    var taskCount = $('task-count');
+    if (taskCount) taskCount.textContent = countLabel;
+
+    var homeTasks = $('home-tasks');
+    if (homeTasks) {
+      homeTasks.textContent = pending.map(function (t) { return t.name; }).join(' - ') || 'Aucune tache en attente.';
+    }
+
+    /* Taches */
+    var taskList = $('task-list');
+    if (taskList) {
+      taskList.replaceChildren();
+      if (!tasks.length) taskList.append(emptyState('Aucune tache pour le moment.'));
+      tasks.forEach(function (t) {
+        var cb = el('input', 'check');
+        cb.type = 'checkbox';
+        cb.checked = !!t.done;
+        cb.onchange = function () { t.done = cb.checked; save(); render(); };
+
+        var name = el('span', 'grow' + (t.done ? ' done' : ''), t.name);
+
+        taskList.append(row(cb, name, deleteButton('Supprimer', function () {
+          tasks = tasks.filter(function (x) { return x.id !== t.id; });
+          save();
+          render();
+        })));
+      });
+    }
+
+    /* Depenses */
+    var expenseList = $('expense-list');
+    if (expenseList) {
+      expenseList.replaceChildren();
+      if (!expenses.length) expenseList.append(emptyState('Aucune depense enregistree.'));
+      expenses.forEach(function (e) {
+        expenseList.append(row(
+          el('span', 'grow', e.name),
+          el('b', null, euro(e.amount)),
+          deleteButton('x', function () {
+            expenses = expenses.filter(function (x) { return x.id !== e.id; });
+            save();
+            render();
+          })
+        ));
+      });
+    }
+
+    /* Agenda : tri sur une copie, le tableau source n'est pas touche */
+    var eventList = $('event-list');
+    if (eventList) {
+      eventList.replaceChildren();
+      if (!events.length) eventList.append(emptyState('Aucun rendez-vous enregistre.'));
+      var sorted = events.slice().sort(function (a, b) {
+        return String(a.date).localeCompare(String(b.date));
+      });
+      sorted.forEach(function (e) {
+        var details = el('div', 'grow');
+        details.append(el('b', null, e.name), el('div', 'muted', formatDate(e.date)));
+        eventList.append(row(details, deleteButton('x', function () {
+          events = events.filter(function (x) { return x.id !== e.id; });
+          save();
+          render();
+        })));
+      });
+    }
+  }
+
+  /* --- Formulaires -------------------------------------------------- */
+  function bindForm(formId, handler) {
+    var form = $(formId);
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      handler();
+    });
+  }
+
+  bindForm('task-form', function () {
+    var input = $('task-input');
+    var name = input.value.trim();
+    if (!name) return;
+    tasks.push({ id: uid(), name: name, done: false });
+    input.value = '';
+    save();
+    render();
   });
 
-  /* Dépenses */
-  const expenseList = $('expense-list');
-  expenseList.replaceChildren();
-  if (!expenses.length) expenseList.append(emptyState('Aucune dépense enregistrée.'));
-
-  expenses.forEach(e => {
-    const amount = document.createElement('b');
-    amount.textContent = euro(e.amount);
-    expenseList.append(row(span('grow', e.name), amount, deleteButton('×', () => {
-      expenses = expenses.filter(x => x.id !== e.id);
-      save();
-      render();
-    })));
+  bindForm('expense-form', function () {
+    var nameInput = $('expense-name');
+    var amountInput = $('expense-amount');
+    var name = nameInput.value.trim();
+    var amount = parseAmount(amountInput.value);
+    if (!name) return;
+    if (amount === null) {
+      showError('Montant invalide : saisis un nombre superieur a 0 (ex. 25,50).');
+      return;
+    }
+    expenses.push({ id: uid(), name: name, amount: amount });
+    nameInput.value = '';
+    amountInput.value = '';
+    save();
+    render();
   });
 
-  /* Agenda (trié à l'affichage, sans toucher au tableau source) */
-  const eventList = $('event-list');
-  eventList.replaceChildren();
-  if (!events.length) eventList.append(emptyState('Aucun rendez-vous enregistré.'));
+  bindForm('event-form', function () {
+    var nameInput = $('event-name');
+    var dateInput = $('event-date');
+    var name = nameInput.value.trim();
+    var date = dateInput.value;
+    if (!name || !date) return;
+    events.push({ id: uid(), name: name, date: date });
+    nameInput.value = '';
+    dateInput.value = '';
+    save();
+    render();
+  });
 
-  [...events]
-    .sort((a, b) => String(a.date).localeCompare(String(b.date)))
-    .forEach(e => {
-      const details = document.createElement('div');
-      details.className = 'grow';
-      const name = document.createElement('b');
-      name.textContent = e.name;
-      const date = document.createElement('div');
-      date.className = 'muted';
-      date.textContent = formatDate(e.date);
-      details.append(name, date);
+  /* --- Authentification --------------------------------------------- */
+  var AUTH_ERRORS = {
+    'Invalid login credentials': 'E-mail ou mot de passe incorrect.',
+    'Email not confirmed': 'Confirme d\'abord ton adresse e-mail.',
+    'User already registered': 'Un compte existe deja avec cette adresse.',
+    'Password should be at least 6 characters': 'Le mot de passe doit contenir au moins 6 caracteres.'
+  };
 
-      eventList.append(row(details, deleteButton('×', () => {
-        events = events.filter(x => x.id !== e.id);
-        save();
+  function frAuthError(err) {
+    if (!err) return 'Une erreur est survenue.';
+    return AUTH_ERRORS[err.message] || err.message;
+  }
+
+  function setAuthBusy(busy) {
+    var login = $('login-button');
+    var signup = $('signup-button');
+    if (login) login.disabled = busy;
+    if (signup) signup.disabled = busy;
+  }
+
+  function showApp() {
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+    var home = $('home');
+    if (home) home.classList.add('active');
+    var tabs = document.querySelector('.tabs');
+    if (tabs) tabs.style.display = 'flex';
+    render();
+  }
+
+  bindForm('auth-form', function () {
+    if (!supabase) {
+      advice('Service indisponible, reessaie plus tard.');
+      return;
+    }
+    var email = $('auth-email').value.trim();
+    var password = $('auth-password').value;
+
+    setAuthBusy(true);
+    advice('Connexion en cours...');
+
+    supabase.auth.signInWithPassword({ email: email, password: password })
+      .then(function (res) {
+        setAuthBusy(false);
+        if (res.error) {
+          advice(frAuthError(res.error));
+          return;
+        }
+        advice('');
+        $('auth-password').value = '';
+        showApp();
+      })
+      .catch(function (err) {
+        setAuthBusy(false);
+        advice(frAuthError(err));
+      });
+  });
+
+  var signupButton = $('signup-button');
+  if (signupButton) {
+    signupButton.addEventListener('click', function () {
+      if (!supabase) {
+        advice('Service indisponible, reessaie plus tard.');
+        return;
+      }
+      var email = $('auth-email').value.trim();
+      var password = $('auth-password').value;
+
+      if (!email || password.length < 8) {
+        advice('Renseigne un e-mail et un mot de passe d\'au moins 8 caracteres.');
+        return;
+      }
+
+      setAuthBusy(true);
+      advice('Creation du compte...');
+
+      supabase.auth.signUp({ email: email, password: password })
+        .then(function (res) {
+          setAuthBusy(false);
+          advice(res.error
+            ? frAuthError(res.error)
+            : 'Compte cree ! Verifie tes e-mails pour confirmer ton inscription.');
+        })
+        .catch(function (err) {
+          setAuthBusy(false);
+          advice(frAuthError(err));
+        });
+    });
+  }
+
+  /* --- Demarrage ---------------------------------------------------- */
+  var signup = $('signup-button');
+  if (signup && !supabase) signup.disabled = true;
+
+  if (supabase) {
+    supabase.auth.getSession()
+      .then(function (res) {
+        if (res.error) console.warn('Session illisible :', res.error.message);
+        if (res.data && res.data.session) showApp();
+        else render();
+      })
+      .catch(function (err) {
+        console.warn('Session illisible :', err.message);
         render();
-      })));
-    });
-}
-
-/* --- Formulaires ------------------------------------------------------ */
-$('task-form').onsubmit = e => {
-  e.preventDefault();
-  const name = $('task-input').value.trim();
-  if (!name) return;
-  tasks.push({ id: uid(), name, done: false });
-  $('task-input').value = '';
-  save();
-  render();
-};
-
-$('expense-form').onsubmit = e => {
-  e.preventDefault();
-  const name = $('expense-name').value.trim();
-  const amount = parseAmount($('expense-amount').value);
-  if (!name) return;
-  if (amount === null) {
-    showError('Montant invalide : saisis un nombre supérieur à 0 (ex. 25,50).');
-    return;
-  }
-  expenses.push({ id: uid(), name, amount });
-  $('expense-name').value = '';
-  $('expense-amount').value = '';
-  save();
-  render();
-};
-
-$('event-form').onsubmit = e => {
-  e.preventDefault();
-  const name = $('event-name').value.trim();
-  const date = $('event-date').value;
-  if (!name || !date) return;
-  events.push({ id: uid(), name, date });
-  $('event-name').value = '';
-  $('event-date').value = '';
-  save();
-  render();
-};
-
-/* --- Authentification ------------------------------------------------- */
-const AUTH_ERRORS = {
-  'Invalid login credentials': 'E-mail ou mot de passe incorrect.',
-  'Email not confirmed': 'Confirme d’abord ton adresse e-mail.',
-  'User already registered': 'Un compte existe déjà avec cette adresse.',
-  'Password should be at least 6 characters': 'Le mot de passe doit contenir au moins 6 caractères.',
-};
-
-const frAuthError = err => AUTH_ERRORS[err?.message] || err?.message || 'Une erreur est survenue.';
-
-const setAuthBusy = busy => {
-  $('login-button').disabled = busy;
-  $('signup-button').disabled = busy;
-};
-
-function showApp() {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  $('home').classList.add('active');
-  document.querySelector('.tabs').style.display = 'flex';
-  render();
-}
-
-$('auth-form').onsubmit = async e => {
-  e.preventDefault();
-  if (!supabase) return void ($('auth-message').textContent = 'Service indisponible, réessaie plus tard.');
-
-  setAuthBusy(true);
-  $('auth-message').textContent = 'Connexion en cours…';
-
-  const { error } = await supabase.auth.signInWithPassword({
-    email: $('auth-email').value.trim(),
-    password: $('auth-password').value,
-  });
-
-  setAuthBusy(false);
-
-  if (error) {
-    $('auth-message').textContent = frAuthError(error);
-    return;
-  }
-  $('auth-message').textContent = '';
-  $('auth-password').value = '';
-  showApp();
-};
-
-$('signup-button').onclick = async () => {
-  if (!supabase) return void ($('auth-message').textContent = 'Service indisponible, réessaie plus tard.');
-
-  const email = $('auth-email').value.trim();
-  const password = $('auth-password').value;
-  if (!email || password.length < 8) {
-    $('auth-message').textContent = 'Renseigne un e-mail et un mot de passe d’au moins 8 caractères.';
-    return;
+      });
+  } else {
+    render();
   }
 
-  setAuthBusy(true);
-  $('auth-message').textContent = 'Création du compte…';
-
-  const { error } = await supabase.auth.signUp({ email, password });
-
-  setAuthBusy(false);
-  $('auth-message').textContent = error
-    ? frAuthError(error)
-    : 'Compte créé ! Vérifie tes e-mails pour confirmer ton inscription.';
-};
-
-/* --- Démarrage -------------------------------------------------------- */
-if (supabase) {
-  supabase.auth.getSession()
-    .then(({ data, error }) => {
-      if (error) console.warn('Session illisible :', error.message);
-      if (data?.session) showApp();
-      else render();
-    })
-    .catch(err => {
-      console.warn('Session illisible :', err.message);
-      render();
-    });
-} else {
-  render();   // les données locales s'affichent même sans Supabase
-}
+  /* Le service worker est desactive : il servait l'ancienne version en cache.
+     A reactiver quand le site sera stable. */
+})();
 </script>
 </body>
 </html>
