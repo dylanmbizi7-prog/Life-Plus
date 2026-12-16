@@ -65,8 +65,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
  <button class="tab" data-page="agenda" onclick="go('agenda')"><span>▦</span>Agenda</button>
  <button class="tab" data-page="docs" onclick="go('docs')"><span>▤</span>Docs</button>
 </nav>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
+ const SUPABASE_URL = "https://njsybwnjxznpcelcvlsp.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_OmNqohHLQomjd6YRILmJiQ_qp-bmrGl";
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 let tasks=JSON.parse(localStorage.getItem('lp_tasks')||'[]');
 let expenses=JSON.parse(localStorage.getItem('lp_expenses')||'[]');
 let events=JSON.parse(localStorage.getItem('lp_events')||'[]');
