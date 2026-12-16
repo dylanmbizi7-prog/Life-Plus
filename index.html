@@ -31,7 +31,23 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 <body>
 <header><div class="brand"><div class="logo">L+</div><div><h1>LIFE+</h1><p>La vie devient plus simple.</p></div></div></header>
 <main>
-<section id="home" class="page active">
+ <section id="auth" class="page active">
+  <h2>Bienvenue sur LIFE+ 👋</h2>
+  <div class="card">
+    <form id="auth-form">
+      <label for="auth-email">Adresse e-mail</label>
+      <input id="auth-email" type="email" placeholder="ton@email.com" required>
+
+      <label for="auth-password">Mot de passe</label>
+      <input id="auth-password" type="password" minlength="8" placeholder="8 caractères minimum" required>
+
+      <button class="primary" type="submit">Se connecter</button>
+    </form>
+    <button class="primary" type="button" id="signup-button">Créer mon compte</button>
+    <p id="auth-message" class="muted"></p>
+  </div>
+</section>
+<section id="home" class="page">
  <div class="hello">TON ESPACE PERSONNEL</div><h2>Bonjour 👋</h2>
  <div class="card balance"><div class="muted">Dépenses enregistrées</div><div class="big" id="home-total">0,00 €</div><div class="muted">Total des dépenses que tu as saisies</div><button class="primary" onclick="go('budget')">Gérer mon budget</button></div>
  <div class="grid">
@@ -58,7 +74,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 </section>
 <footer>LIFE+ · Prototype V0.2 · Données enregistrées sur cet appareil</footer>
 </main>
-<nav class="tabs">
+<nav class="tabs" style="display:none">
  <button class="tab active" data-page="home" onclick="go('home')"><span>⌂</span>Accueil</button>
  <button class="tab" data-page="tasks" onclick="go('tasks')"><span>☑</span>Tâches</button>
  <button class="tab" data-page="budget" onclick="go('budget')"><span>€</span>Budget</button>
@@ -94,7 +110,50 @@ function render(){
 $('task-form').onsubmit=e=>{e.preventDefault();tasks.push({name:$('task-input').value.trim(),done:false});$('task-input').value='';save();render()};
 $('expense-form').onsubmit=e=>{e.preventDefault();expenses.push({name:$('expense-name').value.trim(),amount:Number($('expense-amount').value)});$('expense-name').value='';$('expense-amount').value='';save();render()};
 $('event-form').onsubmit=e=>{e.preventDefault();events.push({name:$('event-name').value.trim(),date:$('event-date').value});$('event-name').value='';$('event-date').value='';save();render()};
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+async function showApp(){
+  $('auth').classList.remove('active');
+  document.querySelectorAll('.page').forEach(p=>{
+    if(p.id!=='auth')p.classList.remove('active');
+  });
+  $('home').classList.add('active');
+  document.querySelector('.tabs').style.display='flex';
+}
+
+$('auth-form').onsubmit=async e=>{
+  e.preventDefault();
+  $('auth-message').textContent='Connexion en cours...';
+
+  const {error}=await supabase.auth.signInWithPassword({
+    email:$('auth-email').value.trim(),
+    password:$('auth-password').value
+  });
+
+  if(error){
+    $('auth-message').textContent=error.message;
+    return;
+  }
+
+  await showApp();
+};
+
+$('signup-button').onclick=async()=>{
+  $('auth-message').textContent='Création du compte...';
+
+  const {error}=await supabase.auth.signUp({
+    email:$('auth-email').value.trim(),
+    password:$('auth-password').value
+  });
+
+  $('auth-message').textContent=error
+    ? error.message
+    : 'Compte créé ! Vérifie tes e-mails pour confirmer ton inscription.';
+};
+
+(async()=>{
+  const {data}=await supabase.auth.getSession();
+  if(data.session) await showApp();
+})();
+ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
 </script>
 </body></html>
