@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183153">
+<meta name="description" content="LIFE+ — La vie devient plus simple.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LIFE+ — La vie devient plus simple</title>
+<style>
+:root{--navy:#183153;--blue:#2864a5;--bg:#f4f6fa;--card:#fff;--text:#172334;--muted:#718096;--line:#e6ebf1;--green:#16865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 24px 24px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:21px;font-weight:900}
+h1{font-size:23px;margin:0}header p{margin:4px 0 0;color:#d5e1ef;font-size:13px}
+main{max-width:680px;margin:auto;padding:17px 15px 95px}.hello{font-size:13px;color:var(--muted)}h2{font-size:23px;margin:5px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:11px 0;box-shadow:0 3px 12px #1c355008}
+.balance{background:#eaf1fa;border:0}.big{font-size:29px;font-weight:800;margin:8px 0 3px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--text);min-height:105px}.tile b{display:block;margin:8px 0 3px}.emoji{font-size:23px}
+button{font:inherit;cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 15px;font-weight:700;width:100%;margin-top:9px}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:#fff;font:inherit;margin:5px 0 8px;color:var(--text)}
+label{font-size:13px;font-weight:650}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.tab{border:0;background:none;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;flex:1}.tab span{font-size:20px}.tab.active{color:var(--blue);font-weight:800}
+.page{display:none}.page.active{display:block}.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item .grow{flex:1;overflow-wrap:anywhere}.delete{border:0;background:#f1f3f6;border-radius:9px;padding:7px 10px;color:#526174}
+.check{width:19px;height:19px;accent-color:var(--blue)}.done{text-decoration:line-through;color:var(--muted)}
+.notice{background:#fff8e8;border:1px solid #f1dfb8;padding:12px;border-radius:12px;color:#70541c;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">L+</div><div><h1>LIFE+</h1><p>La vie devient plus simple.</p></div></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hello">TON ESPACE PERSONNEL</div><h2>Bonjour 👋</h2>
+ <div class="card balance"><div class="muted">Dépenses enregistrées</div><div class="big" id="home-total">0,00 €</div><div class="muted">Total des dépenses que tu as saisies</div><button class="primary" onclick="go('budget')">Gérer mon budget</button></div>
+ <div class="grid">
+  <button class="tile" onclick="go('tasks')"><span class="emoji">☑️</span><b>Mes tâches</b><span class="muted" id="task-count">0 tâche</span></button>
+  <button class="tile" onclick="go('agenda')"><span class="emoji">📅</span><b>Mon agenda</b><span class="muted">Rendez-vous</span></button>
+  <button class="tile" onclick="go('budget')"><span class="emoji">💶</span><b>Mon budget</b><span class="muted">Suivre mes dépenses</span></button>
+  <button class="tile" onclick="go('docs')"><span class="emoji">📁</span><b>Documents</b><span class="muted">Espace à venir</span></button>
+ </div>
+ <div class="card"><b>À faire</b><div id="home-tasks" class="muted" style="margin-top:8px">Aucune tâche en attente.</div></div>
+</section>
+<section id="tasks" class="page">
+ <h2>Mes tâches</h2><div class="card"><form id="task-form"><label for="task-input">Ajouter une tâche</label><input id="task-input" maxlength="100" placeholder="Ex. Envoyer un document" required><button class="primary">Ajouter</button></form></div><div class="card" id="task-list"></div>
+</section>
+<section id="budget" class="page">
+ <h2>Mon budget</h2><div class="card"><div class="muted">Total des dépenses</div><div class="big" id="budget-total">0,00 €</div></div>
+ <div class="card"><form id="expense-form"><label for="expense-name">Dépense</label><input id="expense-name" maxlength="60" placeholder="Ex. Courses" required><label for="expense-amount">Montant (€)</label><input id="expense-amount" type="number" min=".01" step=".01" placeholder="25,00" required><button class="primary">Enregistrer la dépense</button></form></div><div class="card" id="expense-list"></div>
+</section>
+<section id="agenda" class="page">
+ <h2>Mon agenda</h2><div class="card"><form id="event-form"><label for="event-name">Rendez-vous</label><input id="event-name" maxlength="80" placeholder="Ex. Entretien d'embauche" required><label for="event-date">Date et heure</label><input id="event-date" type="datetime-local" required><button class="primary">Ajouter au calendrier LIFE+</button></form></div><div class="card" id="event-list"></div>
+</section>
+<section id="docs" class="page">
+ <h2>Mes documents</h2><div class="card"><div class="emoji">🔐</div><b>Ton coffre de documents arrive bientôt</b><p class="muted">La prochaine version permettra de classer tes justificatifs, contrats et factures. Aucun document n'est envoyé ni stocké dans cette première version.</p></div>
+ <div class="notice">Conseil : n'ajoute pas d'informations confidentielles dans cette version de test.</div>
+</section>
+<footer>LIFE+ · Prototype V0.2 · Données enregistrées sur cet appareil</footer>
+</main>
+<nav class="tabs">
+ <button class="tab active" data-page="home" onclick="go('home')"><span>⌂</span>Accueil</button>
+ <button class="tab" data-page="tasks" onclick="go('tasks')"><span>☑</span>Tâches</button>
+ <button class="tab" data-page="budget" onclick="go('budget')"><span>€</span>Budget</button>
+ <button class="tab" data-page="agenda" onclick="go('agenda')"><span>▦</span>Agenda</button>
+ <button class="tab" data-page="docs" onclick="go('docs')"><span>▤</span>Docs</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+let tasks=JSON.parse(localStorage.getItem('lp_tasks')||'[]');
+let expenses=JSON.parse(localStorage.getItem('lp_expenses')||'[]');
+let events=JSON.parse(localStorage.getItem('lp_events')||'[]');
+const save=()=>{localStorage.setItem('lp_tasks',JSON.stringify(tasks));localStorage.setItem('lp_expenses',JSON.stringify(expenses));localStorage.setItem('lp_events',JSON.stringify(events));};
+const euro=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));window.scrollTo(0,0)}
+function render(){
+ const total=expenses.reduce((s,e)=>s+e.amount,0);$('home-total').textContent=euro(total);$('budget-total').textContent=euro(total);
+ $('task-count').textContent=tasks.filter(t=>!t.done).length+' tâche(s) à faire';
+ $('home-tasks').textContent=tasks.filter(t=>!t.done).map(t=>t.name).join(' · ')||'Aucune tâche en attente.';
+ $('task-list').replaceChildren();if(!tasks.length)$('task-list').textContent='Aucune tâche pour le moment.';
+ tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='item';const cb=document.createElement('input');cb.type='checkbox';cb.className='check';cb.checked=t.done;cb.onchange=()=>{t.done=cb.checked;save();render()};const name=document.createElement('span');name.className='grow'+(t.done?' done':'');name.textContent=t.name;const del=document.createElement('button');del.className='delete';del.textContent='Supprimer';del.onclick=()=>{tasks.splice(i,1);save();render()};row.append(cb,name,del);$('task-list').append(row)});
+ $('expense-list').replaceChildren();if(!expenses.length)$('expense-list').textContent='Aucune dépense enregistrée.';
+ expenses.forEach((e,i)=>{const row=document.createElement('div');row.className='item';const name=document.createElement('span');name.className='grow';name.textContent=e.name;const amount=document.createElement('b');amount.textContent=euro(e.amount);const del=document.createElement('button');del.className='delete';del.textContent='×';del.setAttribute('aria-label','Supprimer');del.onclick=()=>{expenses.splice(i,1);save();render()};row.append(name,amount,del);$('expense-list').append(row)});
+ $('event-list').replaceChildren();if(!events.length)$('event-list').textContent='Aucun rendez-vous enregistré.';
+ events.sort((a,b)=>a.date.localeCompare(b.date)).forEach((e,i)=>{const row=document.createElement('div');row.className='item';const details=document.createElement('div');details.className='grow';const name=document.createElement('b');name.textContent=e.name;const date=document.createElement('div');date.className='muted';date.textContent=new Date(e.date).toLocaleString('fr-FR');details.append(name,date);const del=document.createElement('button');del.className='delete';del.textContent='×';del.onclick=()=>{events.splice(i,1);save();render()};row.append(details,del);$('event-list').append(row)});
+}
+$('task-form').onsubmit=e=>{e.preventDefault();tasks.push({name:$('task-input').value.trim(),done:false});$('task-input').value='';save();render()};
+$('expense-form').onsubmit=e=>{e.preventDefault();expenses.push({name:$('expense-name').value.trim(),amount:Number($('expense-amount').value)});$('expense-name').value='';$('expense-amount').value='';save();render()};
+$('event-form').onsubmit=e=>{e.preventDefault();events.push({name:$('event-name').value.trim(),date:$('event-date').value});$('event-name').value='';$('event-date').value='';save();render()};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>

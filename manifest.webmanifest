@@ -1,0 +1,9 @@
+{
+  "name": "LIFE+",
+  "short_name": "LIFE+",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#183153",
+  "description": "La vie devient plus simple."
+}
