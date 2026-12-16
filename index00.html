@@ -1,0 +1,1815 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183153">
+<meta name="description" content="LIFE+ — La vie devient plus simple.">
+<title>LIFE+ — La vie devient plus simple</title>
+<style>
+:root{
+  --bg:#070b18;
+  --bg2:#0b1124;
+  --navy:#0a1020;
+  --surface:rgba(255,255,255,.045);
+  --surface2:rgba(255,255,255,.07);
+  --line:rgba(140,180,255,.14);
+  --line2:rgba(140,180,255,.26);
+  --text:#eaf1ff;
+  --muted:#8ea3c8;
+  --cyan:#3fe0ff;
+  --violet:#8b6cff;
+  --green:#3ce8a0;
+  --red:#ff6b7d;
+  --amber:#ffc85c;
+  --blue:#4a8cff;
+  --glow:0 0 0 1px rgba(140,180,255,.12), 0 18px 50px -18px rgba(63,224,255,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+  letter-spacing:.01em;
+}
+/* Halos d ambiance */
+body::before{
+  content:"";position:fixed;inset:-20% -20% auto -20%;height:70vh;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(45% 60% at 20% 0%, rgba(139,108,255,.34), transparent 70%),
+    radial-gradient(40% 55% at 85% 10%, rgba(63,224,255,.24), transparent 70%);
+  filter:blur(10px);
+}
+body::after{
+  content:"";position:fixed;inset:auto -10% -30% -10%;height:55vh;pointer-events:none;z-index:0;
+  background:radial-gradient(50% 60% at 60% 100%, rgba(74,140,255,.20), transparent 70%);
+  filter:blur(12px);
+}
+main,header,.tabs,#error-banner{position:relative;z-index:1}
+
+header{
+  padding:calc(20px + env(safe-area-inset-top)) 18px 24px;
+  background:linear-gradient(160deg,rgba(139,108,255,.22),rgba(63,224,255,.08) 55%,transparent);
+  border-bottom:1px solid var(--line);
+  border-radius:0 0 28px 28px;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+  width:48px;height:48px;border-radius:16px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  color:#04070f;display:grid;place-items:center;
+  font-size:19px;font-weight:900;letter-spacing:-.02em;
+  box-shadow:0 0 24px -4px rgba(63,224,255,.7), inset 0 0 0 1px rgba(255,255,255,.35);
+}
+h1{
+  font-size:24px;margin:0;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,#fff,#bfe6ff 45%,#c9b8ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+header p{margin:3px 0 0;color:var(--muted);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+
+main{max-width:680px;margin:auto;padding:18px 15px 108px}
+.hello{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);opacity:.85;font-weight:700}
+h2{font-size:25px;margin:6px 0 16px;font-weight:800;letter-spacing:-.02em}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;padding:16px;margin:12px 0;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 14px 40px -22px rgba(0,0,0,.9);
+}
+.balance{
+  background:linear-gradient(150deg,rgba(63,224,255,.16),rgba(139,108,255,.14) 60%,rgba(255,255,255,.03));
+  border:1px solid var(--line2);
+  box-shadow:var(--glow);
+}
+.big{
+  font-size:34px;font-weight:800;margin:10px 0 4px;letter-spacing:-.03em;
+  background:linear-gradient(100deg,#fff,#a9e9ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{
+  position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:15px;text-align:left;color:var(--text);min-height:112px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.tile::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.10),transparent 45%);
+}
+.tile:active{transform:scale(.975);border-color:var(--line2);box-shadow:0 0 26px -10px rgba(63,224,255,.6)}
+.tile b{display:block;margin:9px 0 4px;font-weight:750;letter-spacing:-.01em}
+.emoji{font-size:22px;display:block;filter:drop-shadow(0 0 10px rgba(63,224,255,.45))}
+
+button{font:inherit;cursor:pointer}
+.primary{
+  position:relative;overflow:hidden;
+  background:linear-gradient(100deg,var(--cyan),var(--violet));
+  color:#04070f;border:0;border-radius:14px;padding:14px 16px;
+  font-weight:800;width:100%;margin-top:10px;letter-spacing:.01em;
+  box-shadow:0 12px 30px -14px rgba(139,108,255,.9);
+  transition:transform .16s ease, opacity .16s ease;
+}
+.primary:active{transform:scale(.985)}
+.primary[disabled]{opacity:.5;cursor:progress}
+.ghost{
+  background:var(--surface2);color:var(--cyan);border:1px solid var(--line2);
+  border-radius:14px;padding:12px 15px;font-weight:750;width:100%;margin-top:10px;
+}
+input,select,textarea{
+  width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;
+  background:rgba(6,10,22,.65);font:inherit;margin:5px 0 9px;color:var(--text);
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+input::placeholder,textarea::placeholder{color:#5f7398}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(63,224,255,.18);
+}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+textarea{min-height:74px}
+label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+.tabs{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(8,12,26,.82);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;
+  padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5;
+}
+.tab{
+  border:0;background:none;color:var(--muted);font-size:10px;font-weight:650;
+  display:grid;gap:4px;justify-items:center;flex:1;letter-spacing:.02em;
+  transition:color .18s ease;
+}
+.tab span{font-size:20px;line-height:1;filter:grayscale(.35) opacity(.85);transition:filter .18s ease}
+.tab.active{color:var(--cyan)}
+.tab.active span{filter:none;text-shadow:0 0 14px rgba(63,224,255,.85)}
+
+.page{display:none}
+.page.active{display:block;animation:rise .28s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.item{
+  display:flex;align-items:center;gap:11px;padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+.item:last-child{border:0}
+.item .grow{flex:1;overflow-wrap:anywhere}
+.delete{
+  border:1px solid var(--line);background:var(--surface2);border-radius:11px;
+  padding:8px 11px;color:var(--muted);font-size:12.5px;font-weight:700;
+}
+.check{width:20px;height:20px;accent-color:var(--cyan);flex:0 0 auto}
+.done{text-decoration:line-through;color:var(--muted);opacity:.65}
+.notice{
+  background:linear-gradient(140deg,rgba(255,200,92,.12),rgba(255,255,255,.03));
+  border:1px solid rgba(255,200,92,.28);padding:13px;border-radius:14px;
+  color:#f0d9a8;font-size:13px;line-height:1.5;
+}
+.empty{color:var(--muted);font-size:14px}
+
+.badge{display:inline-block;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.05em;text-transform:uppercase;border:1px solid transparent}
+.badge.a_faire{background:rgba(255,107,125,.14);color:var(--red);border-color:rgba(255,107,125,.32)}
+.badge.en_cours{background:rgba(74,140,255,.16);color:#8ab6ff;border-color:rgba(74,140,255,.34)}
+.badge.en_attente{background:rgba(255,200,92,.14);color:var(--amber);border-color:rgba(255,200,92,.32)}
+.badge.termine{background:rgba(60,232,160,.14);color:var(--green);border-color:rgba(60,232,160,.32)}
+.badge.late{background:rgba(255,107,125,.9);color:#12060a;border-color:transparent}
+
+.bars{display:grid;gap:11px;margin-top:11px}
+.bar-row{display:grid;gap:5px}
+.bar-head{display:flex;justify-content:space-between;font-size:13px}
+.bar-track{height:9px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;box-shadow:0 0 14px -2px currentColor;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+.delta{font-size:13px;font-weight:750;margin-top:2px}
+.delta.up{color:var(--red)}
+.delta.down{color:var(--green)}
+.delta.flat{color:var(--muted)}
+
+.months{display:grid;gap:9px;margin-top:11px}
+.month-row{display:grid;grid-template-columns:50px 1fr auto;gap:9px;align-items:center;font-size:13px}
+.month-track{height:9px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.month-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 14px -2px rgba(63,224,255,.8)}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px}
+.stat b{display:block;font-size:21px;margin-bottom:3px;font-weight:800;letter-spacing:-.02em}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+
+.chat{display:grid;gap:10px;margin-top:4px;max-height:50vh;overflow-y:auto;padding-right:3px}
+.bubble{padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.5;max-width:88%;overflow-wrap:anywhere}
+.bubble.me{
+  justify-self:end;border-bottom-right-radius:5px;color:#04070f;font-weight:600;
+  background:linear-gradient(100deg,var(--cyan),var(--violet));
+  box-shadow:0 10px 26px -14px rgba(139,108,255,.95);
+}
+.bubble.bot{
+  justify-self:start;border-bottom-left-radius:5px;color:var(--text);
+  background:var(--surface2);border:1px solid var(--line);
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 4px}
+.chip{
+  border:1px solid var(--line2);background:var(--surface);color:var(--cyan);
+  border-radius:99px;padding:9px 13px;font-size:12.5px;font-weight:700;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.chip:active{transform:scale(.96);box-shadow:0 0 20px -8px rgba(63,224,255,.9)}
+
+#error-banner{
+  display:none;background:linear-gradient(100deg,rgba(255,107,125,.22),rgba(139,108,255,.12));
+  border-bottom:1px solid rgba(255,107,125,.4);color:#ffd7dd;
+  padding:13px 15px;font-size:13px;position:sticky;top:0;z-index:9;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+#error-banner button{border:0;background:none;color:#ffd7dd;font-weight:800;float:right;cursor:pointer;font-size:16px}
+
+footer{text-align:center;color:var(--muted);font-size:10.5px;padding:18px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+</style>
+</head>
+<body>
+
+<div id="error-banner" role="alert">
+  <button type="button" onclick="this.parentNode.style.display='none'" aria-label="Fermer">×</button>
+  <span id="error-text"></span>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">L+</div>
+    <div>
+      <h1>LIFE+</h1>
+      <p>Intelligence personnelle</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="auth" class="page active">
+    <h2>Bienvenue sur LIFE+ 👋</h2>
+    <div class="card">
+      <form id="auth-form">
+        <label for="auth-email">Adresse e-mail</label>
+        <input id="auth-email" type="email" autocomplete="email" placeholder="ton@email.com" required>
+        <label for="auth-password">Mot de passe</label>
+        <input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="8 caractères minimum" required>
+        <button class="primary" type="submit" id="login-button">Se connecter</button>
+        <button class="primary" type="button" id="signup-button">Créer mon compte</button>
+      </form>
+      <p id="auth-message" class="muted" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="home" class="page">
+    <div class="hello">Ton espace personnel</div>
+    <h2>Bonjour 👋</h2>
+    <p id="sync-state" class="muted"></p>
+    <div class="card balance">
+      <div class="muted">Dépenses de ce mois</div>
+      <div class="big" id="home-total">0,00 €</div>
+      <div id="home-delta" class="delta flat">Pas encore de comparaison</div>
+      <div class="muted" id="home-total-all">0,00 € au total</div>
+      <button class="primary" onclick="go('budget')">Gérer mon budget</button>
+    </div>
+    <div class="card">
+      <b>Répartition par catégorie</b>
+      <div class="bars" id="home-categories"></div>
+    </div>
+    <div class="grid">
+      <button class="tile" onclick="go('tasks')"><span class="emoji" aria-hidden="true">☑️</span><b>Mes tâches</b><span class="muted" id="task-count">Aucune tache a faire</span></button>
+      <button class="tile" onclick="go('agenda')"><span class="emoji" aria-hidden="true">📅</span><b>Mon agenda</b><span class="muted">Rendez-vous</span></button>
+      <button class="tile" onclick="go('budget')"><span class="emoji" aria-hidden="true">💶</span><b>Mon budget</b><span class="muted">Suivre mes dépenses</span></button>
+      <button class="tile" onclick="go('dossiers')"><span class="emoji" aria-hidden="true">📋</span><b>Mes démarches</b><span class="muted" id="dossier-count">Aucune en cours</span></button>
+      <button class="tile" onclick="go('assistant')"><span class="emoji" aria-hidden="true">💬</span><b>Assistant</b><span class="muted">Pose une question</span></button>
+      <button class="tile" onclick="go('stats')"><span class="emoji" aria-hidden="true">📊</span><b>Statistiques</b><span class="muted">Mon évolution</span></button>
+      <button class="tile" onclick="go('docs')"><span class="emoji" aria-hidden="true">📁</span><b>Documents</b><span class="muted">Espace à venir</span></button>
+    </div>
+    <div class="card"><b>À faire</b><div id="home-tasks" class="muted" style="margin-top:8px">Aucune tache en attente.</div><div id="home-late" class="muted" style="margin-top:6px"></div></div>
+    <div class="card"><b>Prochains rendez-vous</b><div id="home-events" class="muted" style="margin-top:8px">Aucun rendez-vous à venir.</div></div>
+    <button class="ghost" type="button" id="logout-button" style="display:none">Se deconnecter</button>
+  </section>
+
+  <section id="tasks" class="page">
+    <h2>Mes tâches</h2>
+    <div class="card">
+      <form id="task-form">
+        <label for="task-input">Ajouter une tâche</label>
+        <input id="task-input" maxlength="100" placeholder="Ex. Envoyer un document" required>
+        <label for="task-due">Échéance (facultatif)</label>
+        <input id="task-due" type="date">
+        <button class="primary">Ajouter</button>
+      </form>
+    </div>
+    <div class="card" id="task-list"></div>
+  </section>
+
+  <section id="budget" class="page">
+    <h2>Mon budget</h2>
+    <div class="card">
+      <div class="muted">Total des dépenses</div>
+      <div class="big" id="budget-total">0,00 €</div>
+    </div>
+    <div class="card">
+      <form id="expense-form">
+        <label for="expense-name">Dépense</label>
+        <input id="expense-name" maxlength="60" placeholder="Ex. Courses" required>
+        <label for="expense-amount">Montant (€)</label>
+        <input id="expense-amount" type="text" inputmode="decimal" placeholder="25,00" required>
+        <label for="expense-category">Catégorie</label>
+        <select id="expense-category"></select>
+        <label for="expense-date">Date de la dépense</label>
+        <input id="expense-date" type="date" required>
+        <button class="primary">Enregistrer la dépense</button>
+      </form>
+    </div>
+    <div class="card" id="expense-list"></div>
+  </section>
+
+  <section id="agenda" class="page">
+    <h2>Mon agenda</h2>
+    <div class="card">
+      <form id="event-form">
+        <label for="event-name">Rendez-vous</label>
+        <input id="event-name" maxlength="80" placeholder="Ex. Entretien d'embauche" required>
+        <label for="event-date">Date et heure</label>
+        <input id="event-date" type="datetime-local" required>
+        <button class="primary">Ajouter au calendrier LIFE+</button>
+      </form>
+    </div>
+    <div class="card" id="event-list"></div>
+  </section>
+
+  <section id="dossiers" class="page">
+    <h2>Mes démarches</h2>
+    <div class="card">
+      <form id="dossier-form">
+        <label for="dossier-title">Démarche</label>
+        <input id="dossier-title" maxlength="100" placeholder="Ex. Renouveler ma carte d'identité" required>
+        <div class="row2">
+          <div>
+            <label for="dossier-category">Catégorie</label>
+            <select id="dossier-category"></select>
+          </div>
+          <div>
+            <label for="dossier-status">État</label>
+            <select id="dossier-status"></select>
+          </div>
+        </div>
+        <label for="dossier-due">Échéance (facultatif)</label>
+        <input id="dossier-due" type="date">
+        <label for="dossier-notes">Notes (facultatif)</label>
+        <textarea id="dossier-notes" maxlength="500" placeholder="Pièces à fournir, numéro de dossier..."></textarea>
+        <button class="primary">Ajouter la démarche</button>
+      </form>
+    </div>
+    <div class="card" id="dossier-list"></div>
+  </section>
+
+  <section id="assistant" class="page">
+    <h2>Assistant LIFE+</h2>
+    <div class="card">
+      <div class="chat" id="chat-log"></div>
+      <div class="chips" id="chat-chips"></div>
+      <form id="chat-form">
+        <label for="chat-input">Ta question</label>
+        <input id="chat-input" maxlength="200" placeholder="Ex. Combien j'ai dépensé ce mois-ci ?" autocomplete="off" required>
+        <button class="primary">Demander</button>
+      </form>
+    </div>
+    <div class="notice">L'assistant lit tes tâches, ton budget, ton agenda et tes démarches <b>sur cet appareil</b>. Rien n'est envoyé à l'extérieur.</div>
+  </section>
+
+  <section id="stats" class="page">
+    <h2>Statistiques</h2>
+    <div class="card">
+      <b>Évolution sur 6 mois</b>
+      <div class="months" id="stats-months"></div>
+    </div>
+    <div class="card">
+      <b>Repères</b>
+      <div class="stat-grid" id="stats-figures" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <b>Détail par catégorie</b>
+      <div class="bars" id="stats-categories"></div>
+    </div>
+  </section>
+
+  <section id="docs" class="page">
+    <h2>Mes documents</h2>
+    <div class="card">
+      <div class="emoji" aria-hidden="true">🔐</div>
+      <b>Ton coffre de documents arrive bientôt</b>
+      <p class="muted">La prochaine version permettra de classer tes justificatifs, contrats et factures. Aucun document n'est envoyé ni stocké dans cette première version.</p>
+    </div>
+    <div class="notice">Conseil : n'ajoute pas d'informations confidentielles dans cette version de test.</div>
+  </section>
+
+  <footer>LIFE+ · LIFE+ V1.0 · Synchronisé</footer>
+</main>
+
+<nav class="tabs" style="display:none">
+  <button class="tab active" data-page="home" onclick="go('home')"><span aria-hidden="true">⌂</span>Accueil</button>
+  <button class="tab" data-page="tasks" onclick="go('tasks')"><span aria-hidden="true">☑</span>Tâches</button>
+  <button class="tab" data-page="budget" onclick="go('budget')"><span aria-hidden="true">€</span>Budget</button>
+  <button class="tab" data-page="agenda" onclick="go('agenda')"><span aria-hidden="true">▦</span>Agenda</button>
+  <button class="tab" data-page="dossiers" onclick="go('dossiers')"><span aria-hidden="true">▤</span>Démarches</button>
+  <button class="tab" data-page="assistant" onclick="go('assistant')"><span aria-hidden="true">💬</span>Assistant</button>
+</nav>
+
+<script>
+window.onerror = function (message, source, line) {
+  var b = document.getElementById('error-banner');
+  var t = document.getElementById('error-text');
+  if (b && t) {
+    t.textContent = 'Erreur (ligne ' + line + ') : ' + message;
+    b.style.display = 'block';
+  }
+  return false;
+};
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* =====================================================================
+   LIFE+ — prototype V0.5
+   Donnees synchronisees avec Supabase quand un compte est connecte.
+   Le stockage local reste actif hors connexion et sert de secours.
+   ===================================================================== */
+
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function showError(message) {
+    var b = $('error-banner');
+    var t = $('error-text');
+    if (!b || !t) return;
+    t.textContent = message;
+    b.style.display = 'block';
+  }
+
+  function advice(message) {
+    var el = $('auth-message');
+    if (el) el.textContent = message;
+  }
+
+  function setSyncState(message) {
+    var el = $('sync-state');
+    if (el) el.textContent = message;
+  }
+
+  /* --- Supabase ----------------------------------------------------- */
+  var SUPABASE_URL = 'https://njsybwnjxznpcelcvlsp.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_OmNqohHLQomjd6YRILmJiQ_qp-bmrGl';
+
+  var supabase = null;
+  try {
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    } else {
+      showError('Compte indisponible : la bibliotheque Supabase ne s est pas chargee. Tes donnees locales restent accessibles.');
+    }
+  } catch (err) {
+    showError('Compte indisponible : ' + err.message);
+  }
+
+  var currentUser = null;
+
+  /* --- Demarches ---------------------------------------------------- */
+  var DOSSIER_CATEGORIES = [
+    { id: 'administratif', label: 'Administratif' },
+    { id: 'logement',      label: 'Logement' },
+    { id: 'sante',         label: 'Santé' },
+    { id: 'travail',       label: 'Travail' },
+    { id: 'impots',        label: 'Impôts' },
+    { id: 'autre',         label: 'Autre' }
+  ];
+
+  var DOSSIER_STATUSES = [
+    { id: 'a_faire',    label: 'À faire' },
+    { id: 'en_cours',   label: 'En cours' },
+    { id: 'en_attente', label: 'En attente' },
+    { id: 'termine',    label: 'Terminé' }
+  ];
+
+  function dossierCategoryLabel(id) {
+    for (var i = 0; i < DOSSIER_CATEGORIES.length; i++) {
+      if (DOSSIER_CATEGORIES[i].id === id) return DOSSIER_CATEGORIES[i].label;
+    }
+    return 'Autre';
+  }
+
+  function dossierStatusLabel(id) {
+    for (var i = 0; i < DOSSIER_STATUSES.length; i++) {
+      if (DOSSIER_STATUSES[i].id === id) return DOSSIER_STATUSES[i].label;
+    }
+    return 'À faire';
+  }
+
+  function fillSelect(id, items, fallback) {
+    var sel = $(id);
+    if (!sel) return;
+    sel.replaceChildren();
+    items.forEach(function (item) {
+      var o = document.createElement('option');
+      o.value = item.id;
+      o.textContent = item.label;
+      sel.append(o);
+    });
+    if (fallback) sel.value = fallback;
+  }
+
+  /* --- Categories --------------------------------------------------- */
+  var CATEGORIES = [
+    { id: 'alimentation', label: 'Alimentation', color: '#3fe0ff' },
+    { id: 'logement',     label: 'Logement',     color: '#3ce8a0' },
+    { id: 'transport',    label: 'Transport',    color: '#ffc85c' },
+    { id: 'loisirs',      label: 'Loisirs',      color: '#8b6cff' },
+    { id: 'sante',        label: 'Sante',        color: '#ff6b7d' },
+    { id: 'autre',        label: 'Autre',        color: '#8ea3c8' }
+  ];
+
+  function categoryLabel(id) {
+    for (var i = 0; i < CATEGORIES.length; i++) {
+      if (CATEGORIES[i].id === id) return CATEGORIES[i].label;
+    }
+    return 'Autre';
+  }
+
+  function categoryColor(id) {
+    for (var i = 0; i < CATEGORIES.length; i++) {
+      if (CATEGORIES[i].id === id) return CATEGORIES[i].color;
+    }
+    return '#8ea3c8';
+  }
+
+  function fillCategorySelect() {
+    var sel = $('expense-category');
+    if (!sel) return;
+    sel.replaceChildren();
+    CATEGORIES.forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c.id;
+      o.textContent = c.label;
+      sel.append(o);
+    });
+    sel.value = 'autre';
+  }
+
+  /* --- Dates -------------------------------------------------------- */
+  function todayInput() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    if (m.length < 2) m = '0' + m;
+    if (day.length < 2) day = '0' + day;
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function monthKey(iso) {
+    return String(iso || '').slice(0, 7);
+  }
+
+  function daysUntil(dateStr) {
+    var target = new Date(dateStr);
+    if (isNaN(target.getTime())) return null;
+    var now = new Date();
+    var a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var b = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+    return Math.round((b - a) / 86400000);
+  }
+
+  function readableDay(dateStr) {
+    var d = new Date(dateStr);
+    if (isNaN(d.getTime())) return '';
+    var diff = daysUntil(dateStr);
+    if (diff === 0) return "aujourd'hui";
+    if (diff === 1) return 'demain';
+    if (diff === -1) return 'hier';
+    if (diff !== null && diff > 1 && diff < 7) return 'dans ' + diff + ' jours';
+    if (diff !== null && diff < -1 && diff > -7) return 'il y a ' + Math.abs(diff) + ' jours';
+    return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  }
+
+  /* --- Stockage local ----------------------------------------------- */
+  var KEYS = { tasks: 'lp_tasks', expenses: 'lp_expenses', events: 'lp_events', dossiers: 'lp_dossiers' };
+
+  function load(key) {
+    try {
+      var raw = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  var tasks = load(KEYS.tasks);
+  var expenses = load(KEYS.expenses);
+  var events = load(KEYS.events);
+  var dossiers = load(KEYS.dossiers);
+
+  function save() {
+    try {
+      localStorage.setItem(KEYS.tasks, JSON.stringify(tasks));
+      localStorage.setItem(KEYS.expenses, JSON.stringify(expenses));
+      localStorage.setItem(KEYS.events, JSON.stringify(events));
+      localStorage.setItem(KEYS.dossiers, JSON.stringify(dossiers));
+    } catch (e) {
+      showError('Impossible d enregistrer : le stockage de l appareil est plein ou bloque.');
+    }
+  }
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* --- Formatage ---------------------------------------------------- */
+  function euro(n) {
+    return Number(n || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+  }
+
+  function parseAmount(value) {
+    var n = Number(String(value).replace(',', '.').replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) && n > 0 ? n : null;
+  }
+
+  function formatDate(iso) {
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? '' : d.toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  function sortByDate(list) {
+    return list.slice().sort(function (a, b) {
+      return String(a.date).localeCompare(String(b.date));
+    });
+  }
+
+  /* --- Navigation --------------------------------------------------- */
+  function go(id) {
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) {
+      pages[i].classList.toggle('active', pages[i].id === id);
+    }
+    var tabs = document.querySelectorAll('.tab');
+    for (var j = 0; j < tabs.length; j++) {
+      tabs[j].classList.toggle('active', tabs[j].getAttribute('data-page') === id);
+    }
+    window.scrollTo(0, 0);
+  }
+  window.go = go;
+
+  /* --- Fabriques de lignes ------------------------------------------ */
+  function el(tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function row() {
+    var r = el('div', 'item');
+    for (var i = 0; i < arguments.length; i++) r.append(arguments[i]);
+    return r;
+  }
+
+  function deleteButton(label, onDelete) {
+    var b = el('button', 'delete', label);
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Supprimer');
+    b.onclick = onDelete;
+    return b;
+  }
+
+  function emptyState(text) {
+    return el('p', 'empty', text);
+  }
+
+  /* --- Rendu -------------------------------------------------------- */
+  function decimal(n) {
+    return String(n).replace('.', ',');
+  }
+
+  function render() {
+    var now = new Date();
+    var thisMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+
+    var prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    var prevMonth = prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0');
+
+    var totalAll = 0, totalThis = 0, totalPrev = 0;
+    var byCat = {};
+    var unclassified = 0;
+
+    expenses.forEach(function (e) {
+      var amount = Number(e.amount || 0);
+      totalAll += amount;
+
+      var key = e.spent_on ? monthKey(e.spent_on) : '';
+      if (!key) unclassified++;
+
+      if (key === thisMonth) {
+        totalThis += amount;
+        var cat = e.category || 'autre';
+        byCat[cat] = (byCat[cat] || 0) + amount;
+      } else if (key === prevMonth) {
+        totalPrev += amount;
+      }
+    });
+
+    totalAll = Math.round(totalAll * 100) / 100;
+    totalThis = Math.round(totalThis * 100) / 100;
+    totalPrev = Math.round(totalPrev * 100) / 100;
+
+    var homeTotal = $('home-total');
+    if (homeTotal) homeTotal.textContent = euro(totalThis);
+
+    var homeTotalAll = $('home-total-all');
+    if (homeTotalAll) homeTotalAll.textContent = euro(totalAll) + ' au total';
+
+    var deltaEl = $('home-delta');
+    if (deltaEl) {
+      if (!totalPrev && !totalThis) {
+        deltaEl.className = 'delta flat';
+        deltaEl.textContent = 'Aucune dépense ce mois-ci.';
+      } else if (!totalPrev) {
+        deltaEl.className = 'delta flat';
+        deltaEl.textContent = 'Premier mois de suivi.';
+      } else {
+        var diff = Math.round((totalThis - totalPrev) * 100) / 100;
+        var pct = Math.round(Math.abs(diff) / totalPrev * 100);
+        if (diff > 0) {
+          deltaEl.className = 'delta up';
+          deltaEl.textContent = '+' + euro(diff) + ' vs mois dernier (+' + pct + '%)';
+        } else if (diff < 0) {
+          deltaEl.className = 'delta down';
+          deltaEl.textContent = euro(diff) + ' vs mois dernier (-' + pct + '%)';
+        } else {
+          deltaEl.className = 'delta flat';
+          deltaEl.textContent = 'Identique au mois dernier.';
+        }
+      }
+    }
+
+    var budgetTotal = $('budget-total');
+    if (budgetTotal) budgetTotal.textContent = euro(totalAll);
+
+    /* Barres par categorie */
+    var barBox = $('home-categories');
+    if (barBox) {
+      barBox.replaceChildren();
+      var entries = [];
+      for (var c in byCat) {
+        if (Object.prototype.hasOwnProperty.call(byCat, c)) entries.push([c, byCat[c]]);
+      }
+      entries.sort(function (a, b) { return b[1] - a[1]; });
+
+      if (!entries.length) {
+        barBox.append(emptyState('Rien à répartir ce mois-ci.'));
+      } else {
+        var max = entries[0][1];
+        entries.forEach(function (pair) {
+          var wrap = el('div', 'bar-row');
+          var head = el('div', 'bar-head');
+          head.append(el('span', null, categoryLabel(pair[0])), el('b', null, euro(pair[1])));
+          var track = el('div', 'bar-track');
+          var fill = el('div', 'bar-fill');
+          fill.style.width = Math.max(4, Math.round(pair[1] / max * 100)) + '%';
+          fill.style.background = categoryColor(pair[0]);
+          fill.style.color = categoryColor(pair[0]);
+          track.append(fill);
+          wrap.append(head, track);
+          barBox.append(wrap);
+        });
+      }
+    }
+
+    /* Taches */
+    var pending = tasks.filter(function (t) { return !t.done; });
+    var late = pending.filter(function (t) {
+      if (!t.due_date) return false;
+      var d = daysUntil(t.due_date);
+      return d !== null && d < 0;
+    });
+
+    var countLabel = pending.length === 0
+      ? 'Aucune tache a faire'
+      : pending.length + (pending.length > 1 ? ' taches a faire' : ' tache a faire');
+    var taskCount = $('task-count');
+    if (taskCount) taskCount.textContent = countLabel;
+
+    var homeTasks = $('home-tasks');
+    if (homeTasks) {
+      var listed = pending.slice(0, 5).map(function (t) {
+        return t.due_date ? t.name + ' (' + readableDay(t.due_date) + ')' : t.name;
+      });
+      homeTasks.textContent = listed.join(' · ') || 'Aucune tache en attente.';
+    }
+
+    var homeLate = $('home-late');
+    if (homeLate) {
+      if (late.length) {
+        homeLate.textContent = late.length + (late.length > 1 ? ' taches en retard' : ' tache en retard');
+        homeLate.style.color = '#ff6b7d';
+      } else {
+        homeLate.textContent = '';
+      }
+    }
+
+    /* Prochains rendez-vous */
+    var homeEvents = $('home-events');
+    if (homeEvents) {
+      var upcoming = events.filter(function (e) {
+        var d = daysUntil(e.date);
+        return d === null || d >= 0;
+      });
+      var sorted = sortByDate(upcoming).slice(0, 3);
+      homeEvents.textContent = sorted.length
+        ? sorted.map(function (e) {
+            return e.name + ' — ' + readableDay(e.date) + ' ' +
+              new Date(e.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+          }).join(' · ')
+        : 'Aucun rendez-vous à venir.';
+    }
+
+    /* Liste des taches */
+    var taskList = $('task-list');
+    if (taskList) {
+      taskList.replaceChildren();
+      if (!tasks.length) taskList.append(emptyState('Aucune tache pour le moment.'));
+      tasks.forEach(function (t) {
+        var cb = el('input', 'check');
+        cb.type = 'checkbox';
+        cb.checked = !!t.done;
+        cb.onchange = function () {
+          t.done = cb.checked;
+          save();
+          render();
+          cloud('tasks').update({ done: t.done }).eq('id', t.id);
+        };
+
+        var line = el('span', 'grow' + (t.done ? ' done' : ''), t.name);
+        if (t.due_date) {
+          var due = el('span', 'muted', '  ·  ' + readableDay(t.due_date));
+          var holder = el('span', 'grow' + (t.done ? ' done' : ''));
+          holder.append(line, due);
+          if (daysUntil(t.due_date) < 0 && !t.done) holder.style.color = '#ff6b7d';
+          line = holder;
+        }
+
+        taskList.append(row(cb, line, deleteButton('Supprimer', function () {
+          tasks = tasks.filter(function (x) { return x.id !== t.id; });
+          save();
+          render();
+          cloud('tasks').delete().eq('id', t.id);
+        })));
+      });
+    }
+
+    /* Liste des depenses */
+    var expenseList = $('expense-list');
+    if (expenseList) {
+      expenseList.replaceChildren();
+      if (!expenses.length) expenseList.append(emptyState('Aucune depense enregistree.'));
+      expenses.slice().reverse().forEach(function (e) {
+        var details = el('div', 'grow');
+        details.append(
+          el('b', null, e.name),
+          el('div', 'muted', categoryLabel(e.category) + (e.spent_on ? '  ·  ' + readableDay(e.spent_on) : ''))
+        );
+        expenseList.append(row(
+          details,
+          el('b', null, euro(e.amount)),
+          deleteButton('x', function () {
+            expenses = expenses.filter(function (x) { return x.id !== e.id; });
+            save();
+            render();
+            cloud('expenses').delete().eq('id', e.id);
+          })
+        ));
+      });
+    }
+
+    /* Liste des rendez-vous */
+    var eventList = $('event-list');
+    if (eventList) {
+      eventList.replaceChildren();
+      if (!events.length) eventList.append(emptyState('Aucun rendez-vous enregistre.'));
+      sortByDate(events).forEach(function (e) {
+        var details = el('div', 'grow');
+        details.append(
+          el('b', null, e.name),
+          el('div', 'muted', formatDate(e.date) + '  ·  ' + readableDay(e.date))
+        );
+        var d = daysUntil(e.date);
+        if (d !== null && d < 0) details.style.color = '#8ea3c8';
+        eventList.append(row(details, deleteButton('x', function () {
+          events = events.filter(function (x) { return x.id !== e.id; });
+          save();
+          render();
+          cloud('events').delete().eq('id', e.id);
+        })));
+      });
+    }
+
+    renderDossiers();
+    renderStats();
+  }
+
+  /* --- Rendu des demarches ------------------------------------------ */
+  function renderDossiers() {
+    var pending = dossiers.filter(function (d) { return d.status !== 'termine'; });
+    var dc = $('dossier-count');
+    if (dc) {
+      dc.textContent = pending.length === 0
+        ? 'Aucune en cours'
+        : pending.length + (pending.length > 1 ? ' demarches en cours' : ' demarche en cours');
+    }
+
+    var list = $('dossier-list');
+    if (!list) return;
+    list.replaceChildren();
+    if (!dossiers.length) {
+      list.append(emptyState('Aucune demarche enregistree.'));
+      return;
+    }
+
+    // Les demarches terminees descendent en bas, le reste par echeance.
+    var sorted = dossiers.slice().sort(function (a, b) {
+      var at = a.status === 'termine' ? 1 : 0;
+      var bt = b.status === 'termine' ? 1 : 0;
+      if (at !== bt) return at - bt;
+      return String(a.due_date || '9999').localeCompare(String(b.due_date || '9999'));
+    });
+
+    sorted.forEach(function (d) {
+      var details = el('div', 'grow');
+      var head = el('div');
+      head.style.display = 'flex';
+      head.style.gap = '8px';
+      head.style.alignItems = 'center';
+      head.style.flexWrap = 'wrap';
+      head.append(el('b', null, d.title));
+
+      var status = d.status || 'a_faire';
+      var badge = el('span', 'badge ' + status, dossierStatusLabel(status));
+      var late = d.due_date && status !== 'termine' && daysUntil(d.due_date) < 0;
+      if (late) badge = el('span', 'badge late', 'En retard');
+      head.append(badge);
+
+      var meta = dossierCategoryLabel(d.category) +
+        (d.due_date ? '  ·  ' + readableDay(d.due_date) : '');
+
+      details.append(head, el('div', 'muted', meta));
+      if (d.notes) details.append(el('div', 'muted', d.notes));
+
+      // Bouton d'avancement : fait passer a l etat suivant.
+      var order = ['a_faire', 'en_cours', 'en_attente', 'termine'];
+      var idx = order.indexOf(status);
+      var nextId = order[(idx + 1) % order.length];
+
+      var next = el('button', 'delete', status === 'termine' ? 'Rouvrir' : '→ ' + dossierStatusLabel(nextId));
+      next.type = 'button';
+      next.onclick = function () {
+        d.status = status === 'termine' ? 'a_faire' : nextId;
+        save();
+        render();
+        cloud('dossiers').update({ status: d.status }).eq('id', d.id);
+      };
+
+      var controls = el('div');
+      controls.style.display = 'flex';
+      controls.style.gap = '6px';
+      controls.append(next, deleteButton('x', function () {
+        dossiers = dossiers.filter(function (x) { return x.id !== d.id; });
+        save();
+        render();
+        cloud('dossiers').delete().eq('id', d.id);
+      }));
+
+      list.append(row(details, controls));
+    });
+  }
+
+  /* --- Rendu des statistiques --------------------------------------- */
+  function renderStats() {
+    var now = new Date();
+
+    // Six derniers mois, du plus ancien au plus recent.
+    var months = [];
+    for (var back = 5; back >= 0; back--) {
+      var d = new Date(now.getFullYear(), now.getMonth() - back, 1);
+      months.push({
+        key: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'),
+        label: d.toLocaleDateString('fr-FR', { month: 'short' }),
+        total: 0
+      });
+    }
+
+    var byCat = {};
+    var totalPeriod = 0;
+
+    expenses.forEach(function (e) {
+      var key = e.spent_on ? monthKey(e.spent_on) : '';
+      var amount = Number(e.amount || 0);
+      months.forEach(function (m) {
+        if (m.key === key) { m.total += amount; totalPeriod += amount; }
+      });
+    });
+
+    // Detail par categorie sur la periode affichee.
+    months.forEach(function (m) {
+      expenses.forEach(function (e) {
+        if ((e.spent_on ? monthKey(e.spent_on) : '') !== m.key) return;
+        var cat = e.category || 'autre';
+        byCat[cat] = (byCat[cat] || 0) + Number(e.amount || 0);
+      });
+    });
+
+    var max = 0;
+    months.forEach(function (m) { if (m.total > max) max = m.total; });
+
+    var box = $('stats-months');
+    if (box) {
+      box.replaceChildren();
+      if (!max) {
+        box.append(emptyState('Aucune depense sur les six derniers mois.'));
+      } else {
+        months.forEach(function (m) {
+          var line = el('div', 'month-row');
+          var track = el('div', 'month-track');
+          var fill = el('div', 'month-fill');
+          fill.style.width = Math.max(m.total ? 4 : 0, Math.round(m.total / max * 100)) + '%';
+          track.append(fill);
+          line.append(el('span', 'muted', m.label), track, el('b', null, euro(Math.round(m.total * 100) / 100)));
+          box.append(line);
+        });
+      }
+    }
+
+    var doneTasks = tasks.filter(function (t) { return t.done; }).length;
+    var activeDossiers = dossiers.filter(function (d) { return d.status !== 'termine'; }).length;
+    var withAmount = months.filter(function (m) { return m.total > 0; }).length;
+
+    var figures = $('stats-figures');
+    if (figures) {
+      figures.replaceChildren();
+      var cards = [
+        ['Moyenne par mois', withAmount ? euro(Math.round(totalPeriod / withAmount * 100) / 100) : euro(0)],
+        ['Total 6 mois', euro(Math.round(totalPeriod * 100) / 100)],
+        ['Taches terminees', String(doneTasks) + ' / ' + String(tasks.length)],
+        ['Demarches ouvertes', String(activeDossiers)]
+      ];
+      cards.forEach(function (c) {
+        var s = el('div', 'stat');
+        s.append(el('b', null, c[1]), el('span', 'muted', c[0]));
+        figures.append(s);
+      });
+    }
+
+    var catBox = $('stats-categories');
+    if (catBox) {
+      catBox.replaceChildren();
+      var entries = [];
+      for (var c in byCat) {
+        if (Object.prototype.hasOwnProperty.call(byCat, c)) entries.push([c, byCat[c]]);
+      }
+      entries.sort(function (a, b) { return b[1] - a[1]; });
+
+      if (!entries.length) {
+        catBox.append(emptyState('Aucune depense classee sur la periode.'));
+      } else {
+        var top = entries[0][1];
+        entries.forEach(function (pair) {
+          var wrap = el('div', 'bar-row');
+          var head = el('div', 'bar-head');
+          head.append(el('span', null, categoryLabel(pair[0])), el('b', null, euro(Math.round(pair[1] * 100) / 100)));
+          var track = el('div', 'bar-track');
+          var fill = el('div', 'bar-fill');
+          fill.style.width = Math.max(4, Math.round(pair[1] / top * 100)) + '%';
+          fill.style.background = categoryColor(pair[0]);
+          fill.style.color = categoryColor(pair[0]);
+          track.append(fill);
+          wrap.append(head, track);
+          catBox.append(wrap);
+        });
+      }
+    }
+  }
+
+  /* --- Assistant : moteur de reponses --------------------------------
+     Aucun appel reseau : tout se calcule sur les donnees deja en memoire.
+     Chaque intention est reconnue par mots-cles, puis mise en forme.
+     ------------------------------------------------------------------ */
+  function nf(n) {
+    return euro(Math.round(Number(n || 0) * 100) / 100);
+  }
+
+  function nowMonth() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+
+  function prevMonthKey() {
+    var d = new Date();
+    var p = new Date(d.getFullYear(), d.getMonth() - 1, 1);
+    return p.getFullYear() + '-' + String(p.getMonth() + 1).padStart(2, '0');
+  }
+
+  function monthLabel(key) {
+    var parts = String(key).split('-');
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+    return d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  }
+
+  // Retrouve une categorie citee dans la phrase.
+  function findCategory(text) {
+    var t = text.toLowerCase();
+    for (var i = 0; i < CATEGORIES.length; i++) {
+      var c = CATEGORIES[i];
+      var label = c.label.toLowerCase();
+      var plain = label
+        .replace(/é/g, 'e').replace(/è/g, 'e').replace(/ê/g, 'e')
+        .replace(/à/g, 'a').replace(/ô/g, 'o').replace(/î/g, 'i');
+      if (t.indexOf(label) > -1 || t.indexOf(plain) > -1 || t.indexOf(c.id) > -1) return c.id;
+    }
+    if (t.indexOf('sante') > -1 || t.indexOf('médecin') > -1 || t.indexOf('medecin') > -1 ||
+        t.indexOf('pharmacie') > -1 || t.indexOf('docteur') > -1) return 'sante';
+    if (t.indexOf('course') > -1 || t.indexOf('manger') > -1 || t.indexOf('nourriture') > -1 ||
+        t.indexOf('restaurant') > -1) return 'alimentation';
+    if (t.indexOf('loyer') > -1 || t.indexOf('essence') > -1 && false) return 'logement';
+    if (t.indexOf('essence') > -1 || t.indexOf('train') > -1 || t.indexOf('bus') > -1 ||
+        t.indexOf('voiture') > -1 || t.indexOf('transport') > -1) return 'transport';
+    if (t.indexOf('sortie') > -1 || t.indexOf('cinema') > -1 || t.indexOf('jeu') > -1 ||
+        t.indexOf('loisir') > -1) return 'loisirs';
+    return null;
+  }
+
+  function sumSpentIn(key, category) {
+    var total = 0;
+    expenses.forEach(function (e) {
+      var k = e.spent_on ? monthKey(e.spent_on) : '';
+      if (k !== key) return;
+      if (category && (e.category || 'autre') !== category) return;
+      total += Number(e.amount || 0);
+    });
+    return Math.round(total * 100) / 100;
+  }
+
+  function spentBetween(fromDays, toDays) {
+    var total = 0;
+    expenses.forEach(function (e) {
+      var d = daysUntil(e.spent_on);
+      if (d === null) return;
+      if (d >= fromDays && d <= toDays) total += Number(e.amount || 0);
+    });
+    return Math.round(total * 100) / 100;
+  }
+
+  function topCategory(key) {
+    var byCat = {};
+    expenses.forEach(function (e) {
+      var k = e.spent_on ? monthKey(e.spent_on) : '';
+      if (k !== key) return;
+      var c = e.category || 'autre';
+      byCat[c] = (byCat[c] || 0) + Number(e.amount || 0);
+    });
+    var best = null, bestVal = 0;
+    for (var c in byCat) {
+      if (Object.prototype.hasOwnProperty.call(byCat, c) && byCat[c] > bestVal) {
+        best = c;
+        bestVal = byCat[c];
+      }
+    }
+    return best ? { id: best, total: Math.round(bestVal * 100) / 100 } : null;
+  }
+
+  function openTasks() {
+    return tasks.filter(function (t) { return !t.done; });
+  }
+
+  function lateTasks() {
+    return openTasks().filter(function (t) {
+      if (!t.due_date) return false;
+      var d = daysUntil(t.due_date);
+      return d !== null && d < 0;
+    });
+  }
+
+  function todayTasks() {
+    return openTasks().filter(function (t) {
+      return t.due_date && daysUntil(t.due_date) === 0;
+    });
+  }
+
+  function upcomingEvents() {
+    return sortByDate(events.filter(function (e) {
+      var d = daysUntil(e.date);
+      return d === null || d >= 0;
+    }));
+  }
+
+  function openDossiers() {
+    return dossiers.filter(function (d) { return d.status !== 'termine'; });
+  }
+
+  function lateDossiers() {
+    return openDossiers().filter(function (d) {
+      return d.due_date && daysUntil(d.due_date) < 0;
+    });
+  }
+
+  function listNames(items, key, limit) {
+    var shown = items.slice(0, limit).map(function (i) {
+      return i[key] + (i.due_date ? ' (' + readableDay(i.due_date) + ')' : '');
+    });
+    if (items.length > limit) shown.push('et ' + (items.length - limit) + ' autre(s)');
+    return shown.join(', ');
+  }
+
+  function answer(text) {
+    var t = ' ' + text.toLowerCase().replace(/[?!.,;]/g, ' ') + ' ';
+    var cat = findCategory(t);
+    var month = nowMonth();
+
+    /* Combien j'ai depense */
+    if (t.indexOf('combien') > -1 || t.indexOf('depens') > -1 || t.indexOf('budget') > -1 ||
+        t.indexOf('cout') > -1 || t.indexOf('total') > -1) {
+
+      if (t.indexOf('semaine') > -1) {
+        var week = spentBetween(-6, 0);
+        return 'Cette semaine, tu as depense ' + nf(week) + '.';
+      }
+      if (t.indexOf('aujourd') > -1 || t.indexOf('hier') > -1) {
+        var td = spentBetween(0, 0);
+        return 'Aujourd\'hui, tu as depense ' + nf(td) + '.';
+      }
+      if (cat) {
+        var sum = sumSpentIn(month, cat);
+        var prevCat = sumSpentIn(prevMonthKey(), cat);
+        if (!sum && !prevCat) {
+          return 'Rien en ' + categoryLabel(cat).toLowerCase() + ' ce mois-ci.';
+        }
+        var reply = 'En ' + categoryLabel(cat).toLowerCase() + ' ce mois-ci : ' + nf(sum) + '.';
+        if (prevCat) reply += ' Le mois dernier, c\'etait ' + nf(prevCat) + '.';
+        return reply;
+      }
+
+      var thisTotal = sumSpentIn(month);
+      var prevTotal = sumSpentIn(prevMonthKey());
+      if (!thisTotal && !prevTotal) {
+        return 'Tu n\'as encore rien enregistre ce mois-ci. Ajoute une depense depuis l\'onglet Budget.';
+      }
+
+      var base = 'Ce mois-ci (' + monthLabel(month) + '), tu as depense ' + nf(thisTotal) + '.';
+      if (prevTotal) {
+        var diff = Math.round((thisTotal - prevTotal) * 100) / 100;
+        if (diff > 0) base += ' C\'est ' + nf(diff) + ' de plus que le mois dernier.';
+        else if (diff < 0) base += ' C\'est ' + nf(Math.abs(diff)) + ' de moins que le mois dernier.';
+        else base += ' Autant que le mois dernier.';
+      }
+      var top = topCategory(month);
+      if (top) base += ' Ton premier poste est ' + categoryLabel(top.id).toLowerCase() + ' (' + nf(top.total) + ').';
+      return base;
+    }
+
+    /* Repartition par categorie */
+    if (t.indexOf('categorie') > -1 || t.indexOf('repartition') > -1 || t.indexOf('poste') > -1) {
+      var parts = [];
+      CATEGORIES.forEach(function (c) {
+        var v = sumSpentIn(month, c.id);
+        if (v) parts.push({ label: c.label, total: v });
+      });
+      if (!parts.length) return 'Aucune depense classee ce mois-ci.';
+      parts.sort(function (a, b) { return b.total - a.total; });
+      return 'Ce mois-ci : ' + parts.map(function (p) {
+        return p.label.toLowerCase() + ' ' + nf(p.total);
+      }).join(', ') + '.';
+    }
+
+    /* Taches */
+    if (t.indexOf('tache') > -1 || t.indexOf('faire') > -1 || t.indexOf('retard') > -1) {
+      var open = openTasks();
+      var late = lateTasks();
+      var today = todayTasks();
+
+      if (!open.length) return 'Tu n\'as aucune tache en attente. Bravo.';
+
+      var out = open.length + (open.length > 1 ? ' taches en attente' : ' tache en attente') + '.';
+      if (today.length) out += ' Pour aujourd\'hui : ' + listNames(today, 'name', 3) + '.';
+      if (late.length) out += ' En retard : ' + listNames(late, 'name', 3) + '.';
+      if (!today.length && !late.length) out += ' Rien d\'urgent, aucune echeance depassee.';
+      return out;
+    }
+
+    /* Agenda */
+    if (t.indexOf('rendez') > -1 || t.indexOf('agenda') > -1 || t.indexOf('calendrier') > -1 ||
+        t.indexOf('prochain') > -1 || t.indexOf('semaine') > -1) {
+      var up = upcomingEvents();
+      if (!up.length) return 'Aucun rendez-vous a venir dans ton agenda.';
+      var next = up[0];
+      var say = 'Ton prochain rendez-vous : ' + next.name + ' ' + readableDay(next.date) + ' a ' +
+        new Date(next.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '.';
+      if (up.length > 1) say += ' Ensuite : ' + listNames(up.slice(1), 'name', 2) + '.';
+      return say;
+    }
+
+    /* Demarches */
+    if (t.indexOf('demarche') > -1 || t.indexOf('dossier') > -1 || t.indexOf('administratif') > -1) {
+      var od = openDossiers();
+      var ld = lateDossiers();
+      if (!od.length) return 'Aucune demarche en cours.';
+      var s = od.length + (od.length > 1 ? ' demarches ouvertes' : ' demarche ouverte') + ' : ' +
+        listNames(od, 'title', 3) + '.';
+      if (ld.length) s += ' Dont ' + ld.length + ' en retard.';
+      return s;
+    }
+
+    /* Resume */
+    if (t.indexOf('resume') > -1 || t.indexOf('bilan') > -1 || t.indexOf('point') > -1 ||
+        t.indexOf('situation') > -1 || t.indexOf('aide') > -1 || t.indexOf('que peux') > -1) {
+      var lines = [];
+      lines.push('Ce mois-ci : ' + nf(sumSpentIn(month)) + ' de depenses.');
+      var o1 = openTasks();
+      lines.push(o1.length ? o1.length + ' tache(s) en attente.' : 'Aucune tache en attente.');
+      if (lateTasks().length) lines.push(lateTasks().length + ' tache(s) en retard.');
+      var ue = upcomingEvents();
+      lines.push(ue.length ? 'Prochain rendez-vous : ' + ue[0].name + ' ' + readableDay(ue[0].date) + '.' : 'Aucun rendez-vous a venir.');
+      lines.push(openDossiers().length ? openDossiers().length + ' demarche(s) ouverte(s).' : 'Aucune demarche en cours.');
+      return lines.join(' ');
+    }
+
+    return 'Je peux te dire combien tu as depense ce mois-ci, te donner la repartition par categorie, ' +
+      'lister tes taches en retard, tes prochains rendez-vous ou tes demarches ouvertes. ' +
+      'Essaie par exemple : « combien j\'ai depense en alimentation ? »';
+  }
+
+  /* --- Couche Supabase ---------------------------------------------- */
+  var inert = {
+    select: function () { return inert; },
+    order: function () { return inert; },
+    insert: function () { return inert; },
+    update: function () { return inert; },
+    delete: function () { return inert; },
+    eq: function () { return inert; },
+    single: function () { return Promise.resolve({ data: null, error: null }); },
+    then: function (cb) { return Promise.resolve({ data: [], error: null }).then(cb); }
+  };
+
+  function cloud(table) {
+    if (!supabase || !currentUser) return inert;
+    return supabase.from(table);
+  }
+
+  function reportCloudError(res) {
+    if (res && res.error) showError('Synchronisation impossible : ' + res.error.message);
+    return res;
+  }
+
+  function loadFromCloud() {
+    if (!supabase || !currentUser) return Promise.resolve();
+
+    setSyncState('Synchronisation...');
+
+    return Promise.all([
+      supabase.from('tasks').select('id,name,done,due_date,created_at').order('created_at', { ascending: true }),
+      supabase.from('expenses').select('id,name,amount,category,spent_on,created_at').order('created_at', { ascending: true }),
+      supabase.from('events').select('id,name,date').order('date', { ascending: true }),
+      supabase.from('dossiers').select('id,title,category,status,due_date,notes,created_at').order('created_at', { ascending: false })
+    ]).then(function (results) {
+      results.forEach(reportCloudError);
+      if (results[0].data) tasks = results[0].data;
+      if (results[1].data) expenses = results[1].data;
+      if (results[2].data) events = results[2].data;
+      if (results[3] && results[3].data) dossiers = results[3].data;
+      save();
+      render();
+      setSyncState('Synchronise avec ton compte.');
+    }).catch(function (err) {
+      showError('Synchronisation impossible : ' + err.message);
+      setSyncState('Mode local : tes donnees restent sur cet appareil.');
+    });
+  }
+
+  function pushLocalToCloud() {
+    if (!supabase || !currentUser) return Promise.resolve();
+
+    var owner = currentUser.id;
+
+    // On relit d abord ce que le compte contient deja, pour ne pas le dupliquer.
+    // Chaque connexion renvoyait tout le local : c est ce qui creait les doublons.
+    return Promise.all([
+      supabase.from('tasks').select('name,due_date'),
+      supabase.from('expenses').select('name,amount,category,spent_on'),
+      supabase.from('events').select('name,date'),
+      supabase.from('dossiers').select('title')
+    ]).then(function (results) {
+      var knownTasks = {}, knownExpenses = {}, knownEvents = {}, knownDossiers = {};
+
+      if (results[0].data) {
+        results[0].data.forEach(function (r) { knownTasks[r.name] = true; });
+      }
+      if (results[1].data) {
+        results[1].data.forEach(function (r) { knownExpenses[r.name + '|' + r.amount + '|' + r.spent_on + '|' + r.category] = true; });
+      }
+      if (results[2].data) {
+        results[2].data.forEach(function (r) { knownEvents[r.name + '|' + r.date] = true; });
+      }
+      if (results[3] && results[3].data) {
+        results[3].data.forEach(function (r) { knownDossiers[r.title] = true; });
+      }
+
+      // On n envoie que ce qui n est pas deja dans le compte.
+      var newTasks = tasks.filter(function (t) { return !knownTasks[t.name]; })
+        .map(function (t) { return { user_id: owner, name: t.name, done: !!t.done, due_date: t.due_date || null }; });
+
+      var newExpenses = expenses.filter(function (e) {
+        return !knownExpenses[e.name + '|' + e.amount + '|' + e.spent_on + '|' + (e.category || 'autre')];
+      }).map(function (e) {
+        return { user_id: owner, name: e.name, amount: Number(e.amount),
+                 category: e.category || 'autre', spent_on: e.spent_on || todayInput() };
+      });
+
+      var newEvents = events.filter(function (e) {
+        return !knownEvents[e.name + '|' + e.date];
+      }).map(function (e) {
+        return { user_id: owner, name: e.name, date: e.date };
+      });
+
+      var newDossiers = dossiers.filter(function (d) { return !knownDossiers[d.title]; })
+        .map(function (d) {
+          return { user_id: owner, title: d.title, category: d.category || 'autre',
+                   status: d.status || 'a_faire', due_date: d.due_date || null, notes: d.notes || null };
+        });
+
+      return Promise.all([
+        newTasks.length ? supabase.from('tasks').insert(newTasks) : null,
+        newExpenses.length ? supabase.from('expenses').insert(newExpenses) : null,
+        newEvents.length ? supabase.from('events').insert(newEvents) : null,
+        newDossiers.length ? supabase.from('dossiers').insert(newDossiers) : null
+      ]).then(function (res) {
+        res.forEach(reportCloudError);
+      });
+    }).catch(function (err) {
+      showError('Envoi des donnees locales impossible : ' + err.message);
+    });
+  }
+
+  fillCategorySelect();
+  fillSelect('dossier-category', DOSSIER_CATEGORIES, 'autre');
+  fillSelect('dossier-status', DOSSIER_STATUSES, 'a_faire');
+  renderChat();
+  var startDate = $('expense-date');
+  if (startDate) startDate.value = todayInput();
+
+  /* --- Formulaires -------------------------------------------------- */
+  function bindForm(formId, handler) {
+    var form = $(formId);
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      handler();
+    });
+  }
+
+  function addLocalThenCloud(list, table, localRow, cloudRow) {
+    list.push(localRow);
+    save();
+    render();
+    if (!supabase || !currentUser) return;
+
+    supabase.from(table).insert(cloudRow).select().single().then(function (res) {
+      reportCloudError(res);
+      if (res.error || !res.data) return;
+      var i = -1;
+      for (var j = 0; j < list.length; j++) {
+        if (list[j].id === localRow.id) { i = j; break; }
+      }
+      if (i > -1) {
+        var merged = { id: res.data.id };
+        for (var k in localRow) {
+          if (Object.prototype.hasOwnProperty.call(localRow, k)) merged[k] = localRow[k];
+        }
+        merged.id = res.data.id;
+        list[i] = merged;
+        save();
+        render();
+      }
+    }).catch(function (err) {
+      showError('Envoi impossible : ' + err.message);
+    });
+  }
+
+  bindForm('task-form', function () {
+    var input = $('task-input');
+    var dueInput = $('task-due');
+    var name = input.value.trim();
+    if (!name) return;
+    var due = dueInput && dueInput.value ? dueInput.value : null;
+    addLocalThenCloud(
+      tasks, 'tasks',
+      { id: uid(), name: name, done: false, due_date: due },
+      { user_id: currentUser ? currentUser.id : null, name: name, done: false, due_date: due }
+    );
+    input.value = '';
+    if (dueInput) dueInput.value = '';
+  });
+
+  bindForm('expense-form', function () {
+    var nameInput = $('expense-name');
+    var amountInput = $('expense-amount');
+    var catInput = $('expense-category');
+    var dateInput = $('expense-date');
+
+    var name = nameInput.value.trim();
+    var amount = parseAmount(amountInput.value);
+    if (!name) return;
+    if (amount === null) {
+      showError('Montant invalide : saisis un nombre superieur a 0 (ex. 25,50).');
+      return;
+    }
+
+    var category = catInput && catInput.value ? catInput.value : 'autre';
+    var spentOn = dateInput && dateInput.value ? dateInput.value : todayInput();
+
+    addLocalThenCloud(
+      expenses, 'expenses',
+      { id: uid(), name: name, amount: amount, category: category, spent_on: spentOn },
+      { user_id: currentUser ? currentUser.id : null, name: name, amount: amount,
+        category: category, spent_on: spentOn }
+    );
+
+    nameInput.value = '';
+    amountInput.value = '';
+    if (dateInput) dateInput.value = todayInput();
+    if (catInput) catInput.value = 'autre';
+  });
+
+  /* --- Assistant : interface ---------------------------------------- */
+  var CHAT_KEY = 'lp_chat';
+
+  function chatHistory() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) { return []; }
+  }
+
+  function saveChat(list) {
+    try {
+      localStorage.setItem(CHAT_KEY, JSON.stringify(list.slice(-40)));
+    } catch (e) { /* l historique n est pas critique */ }
+  }
+
+  function bubble(kind, text) {
+    return el('div', 'bubble ' + kind, text);
+  }
+
+  function appendChat(kind, text) {
+    var log = $('chat-log');
+    if (!log) return;
+    log.append(bubble(kind, text));
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function ask(question) {
+    var q = String(question || '').trim();
+    if (!q) return;
+    appendChat('me', q);
+
+    var history = chatHistory();
+    history.push({ role: 'me', text: q });
+
+    var reply = answer(q);
+    appendChat('bot', reply);
+    history.push({ role: 'bot', text: reply });
+    saveChat(history);
+  }
+
+  function renderChat() {
+    var log = $('chat-log');
+    if (!log) return;
+    log.replaceChildren();
+
+    var history = chatHistory();
+    if (!history.length) {
+      log.append(bubble('bot', 'Bonjour. Je lis tes taches, ton budget, ton agenda et tes demarches. ' +
+        'Pose-moi une question, ou touche une suggestion ci-dessous.'));
+    } else {
+      history.forEach(function (m) { log.append(bubble(m.role, m.text)); });
+    }
+    log.scrollTop = log.scrollHeight;
+
+    var chips = $('chat-chips');
+    if (!chips) return;
+    chips.replaceChildren();
+    var suggestions = [
+      'Resume ma situation',
+      'Combien j ai depense ce mois-ci ?',
+      'Mes taches en retard',
+      'Mon prochain rendez-vous',
+      'Mes demarches ouvertes'
+    ];
+    suggestions.forEach(function (s) {
+      var b = el('button', 'chip', s);
+      b.type = 'button';
+      b.onclick = function () { ask(s); };
+      chips.append(b);
+    });
+  }
+
+  bindForm('chat-form', function () {
+    var input = $('chat-input');
+    ask(input.value);
+    input.value = '';
+  });
+
+  bindForm('dossier-form', function () {
+    var titleInput = $('dossier-title');
+    var catInput = $('dossier-category');
+    var statusInput = $('dossier-status');
+    var dueInput = $('dossier-due');
+    var notesInput = $('dossier-notes');
+
+    var title = titleInput.value.trim();
+    if (!title) return;
+
+    var category = catInput && catInput.value ? catInput.value : 'autre';
+    var status = statusInput && statusInput.value ? statusInput.value : 'a_faire';
+    var due = dueInput && dueInput.value ? dueInput.value : null;
+    var notes = notesInput && notesInput.value.trim() ? notesInput.value.trim() : null;
+
+    addLocalThenCloud(
+      dossiers, 'dossiers',
+      { id: uid(), title: title, category: category, status: status, due_date: due, notes: notes },
+      { user_id: currentUser ? currentUser.id : null, title: title, category: category,
+        status: status, due_date: due, notes: notes }
+    );
+
+    titleInput.value = '';
+    if (dueInput) dueInput.value = '';
+    if (notesInput) notesInput.value = '';
+    if (catInput) catInput.value = 'autre';
+    if (statusInput) statusInput.value = 'a_faire';
+  });
+
+  bindForm('event-form', function () {
+    var nameInput = $('event-name');
+    var dateInput = $('event-date');
+    var name = nameInput.value.trim();
+    var date = dateInput.value;
+    if (!name || !date) return;
+    var iso = new Date(date).toISOString();
+    addLocalThenCloud(
+      events, 'events',
+      { id: uid(), name: name, date: iso },
+      { user_id: currentUser ? currentUser.id : null, name: name, date: iso }
+    );
+    nameInput.value = '';
+    dateInput.value = '';
+  });
+
+  /* --- Authentification --------------------------------------------- */
+  var AUTH_ERRORS = {
+    'Invalid login credentials': 'E-mail ou mot de passe incorrect.',
+    'Email not confirmed': 'Confirme d abord ton adresse e-mail.',
+    'User already registered': 'Un compte existe deja avec cette adresse.',
+    'Password should be at least 6 characters': 'Le mot de passe doit contenir au moins 6 caracteres.'
+  };
+
+  function frAuthError(err) {
+    if (!err) return 'Une erreur est survenue.';
+    return AUTH_ERRORS[err.message] || err.message;
+  }
+
+  function setAuthBusy(busy) {
+    var login = $('login-button');
+    var signup = $('signup-button');
+    if (login) login.disabled = busy;
+    if (signup) signup.disabled = busy;
+  }
+
+  function showApp() {
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+    var home = $('home');
+    if (home) home.classList.add('active');
+    var tabs = document.querySelector('.tabs');
+    if (tabs) tabs.style.display = 'flex';
+    var logout = $('logout-button');
+    if (logout) logout.style.display = currentUser ? 'block' : 'none';
+    render();
+  }
+
+  bindForm('auth-form', function () {
+    if (!supabase) {
+      advice('Service indisponible, reessaie plus tard.');
+      return;
+    }
+    var email = $('auth-email').value.trim();
+    var password = $('auth-password').value;
+
+    setAuthBusy(true);
+    advice('Connexion en cours...');
+
+    supabase.auth.signInWithPassword({ email: email, password: password })
+      .then(function (res) {
+        if (res.error) {
+          setAuthBusy(false);
+          advice(frAuthError(res.error));
+          return;
+        }
+        currentUser = res.data && res.data.user ? res.data.user : null;
+        advice('');
+        $('auth-password').value = '';
+        return pushLocalToCloud().then(loadFromCloud).then(function () {
+          setAuthBusy(false);
+          showApp();
+        });
+      })
+      .catch(function (err) {
+        setAuthBusy(false);
+        advice(frAuthError(err));
+      });
+  });
+
+  var signupButton = $('signup-button');
+  if (signupButton) {
+    signupButton.addEventListener('click', function () {
+      if (!supabase) {
+        advice('Service indisponible, reessaie plus tard.');
+        return;
+      }
+      var email = $('auth-email').value.trim();
+      var password = $('auth-password').value;
+
+      if (!email || password.length < 8) {
+        advice('Renseigne un e-mail et un mot de passe d au moins 8 caracteres.');
+        return;
+      }
+
+      setAuthBusy(true);
+      advice('Creation du compte...');
+
+      supabase.auth.signUp({ email: email, password: password })
+        .then(function (res) {
+          setAuthBusy(false);
+          advice(res.error
+            ? frAuthError(res.error)
+            : 'Compte cree ! Verifie tes e-mails pour confirmer ton inscription.');
+        })
+        .catch(function (err) {
+          setAuthBusy(false);
+          advice(frAuthError(err));
+        });
+    });
+  }
+
+  var logoutButton = $('logout-button');
+  if (logoutButton) {
+    logoutButton.addEventListener('click', function () {
+      if (!supabase) return;
+      supabase.auth.signOut().then(function () {
+        currentUser = null;
+        try { localStorage.removeItem(CHAT_KEY); } catch (e) { /* sans importance */ }
+        location.reload();
+      });
+    });
+  }
+
+  /* --- Demarrage ---------------------------------------------------- */
+  if (supabase) {
+    supabase.auth.getSession()
+      .then(function (res) {
+        if (res.error) console.warn('Session illisible :', res.error.message);
+        var session = res.data ? res.data.session : null;
+        if (!session) { render(); return; }
+        currentUser = session.user;
+        return loadFromCloud().then(showApp);
+      })
+      .catch(function (err) {
+        console.warn('Session illisible :', err.message);
+        render();
+      });
+  } else {
+    render();
+  }
+})();
+</script>
+</body>
+</html>
